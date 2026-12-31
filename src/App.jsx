@@ -52,7 +52,7 @@ export default function App() {
         <source src="./WhatsApp Audio 2026-09-05 at 17.10.01.mpeg" type="audio/mpeg" />
       </audio>
 
-      {/* 1. Passcode Screen (PIN: 111225) */}
+      {/* 1. Passcode Screen (PIN: 230626) */}
       {currentStep === 'passcode' && (
         <PasscodeScreen onUnlock={() => setCurrentStep('face-id')} />
       )}

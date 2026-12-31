@@ -14,7 +14,7 @@ export default function PasscodeScreen({ onUnlock }) {
   const [pin, setPin] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   
-  const CORRECT_PIN = '111225';
+  const CORRECT_PIN = '230626';
   const PIN_LENGTH = 6;
 
   const bgParticles = useMemo(
@@ -314,7 +314,7 @@ export default function PasscodeScreen({ onUnlock }) {
               display: 'inline-block',
             }}
           >
-            Clue: 111225 ❤️
+            Clue: 230626 ❤️
           </p>
         </div>
 
