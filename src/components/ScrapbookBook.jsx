@@ -1647,7 +1647,7 @@ export default function ScrapbookBook({
                   PAMERAN 04
                 </p>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#f5f5f5', margin: 0 }}>
-                  Lagu yg membawa kamu ke aku
+                  Lagu untuk awal tahun ini
                 </h3>
               </div>
 
@@ -1673,7 +1673,7 @@ export default function ScrapbookBook({
                     margin: 0,
                   }}
                 >
-                  Kamu juga sepertinya sudah tahu, kalau lagu ini selalu bisa membuatku teringat kamu, karena aku benar-benar menaruh kamu di lagu ini 🎵
+                  lagu ini ngebuat aku teringat kamu dan kita 🤍
                 </p>
               </div>
 
