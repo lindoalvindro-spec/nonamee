@@ -169,7 +169,7 @@ export default function ScrapbookBook({
   ];
 
   // The 6 Special Photos in requested timeline order (gambar 6, 5, 4, 3, 2, 7)
-  const desyPhotos = [
+  const alfinPhotos = [
     {
       id: 1,
       image: './gambar 6.jpeg',
@@ -381,7 +381,7 @@ export default function ScrapbookBook({
     const timer = setInterval(() => {
       setAutoProgress((prev) => {
         if (prev + step >= 100) {
-          setActivePhotoIdx((curr) => (curr + 1) % desyPhotos.length);
+          setActivePhotoIdx((curr) => (curr + 1) % alfinPhotos.length);
           return 0;
         }
         return prev + step;
@@ -389,7 +389,7 @@ export default function ScrapbookBook({
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [currentPage, isAutoPlay, selectedPhoto, desyPhotos.length]);
+  }, [currentPage, isAutoPlay, selectedPhoto, alfinPhotos.length]);
 
   // Center active tab pill into view smoothly
   useEffect(() => {
@@ -838,7 +838,7 @@ export default function ScrapbookBook({
                     marginBottom: '6px',
                   }}
                 >
-                  Desy&apos;s 2027 Memory Book
+                  Alfin&apos;s 2027 Memory Book
                 </h1>
 
                 <div
@@ -859,7 +859,7 @@ export default function ScrapbookBook({
                     marginBottom: '4px',
                   }}
                 >
-                  Untuk Desy Eirlea Driselle 🤍
+                  Untuk Alfin 🤍
                 </p>
 
                 <p
@@ -933,7 +933,7 @@ export default function ScrapbookBook({
               {/* Centerpiece Polaroid: Urutan 1 (gambar 6) */}
               <div
                 className="polaroid-card"
-                onClick={() => handleOpenZoom(desyPhotos[0])}
+                onClick={() => handleOpenZoom(alfinPhotos[0])}
                 style={{
                   width: '200px',
                   padding: '7px 7px 11px',
@@ -1132,7 +1132,7 @@ export default function ScrapbookBook({
               {/* Centerpiece Polaroid: Urutan 2 (gambar 5) */}
               <div
                 className="polaroid-card"
-                onClick={() => handleOpenZoom(desyPhotos[1])}
+                onClick={() => handleOpenZoom(alfinPhotos[1])}
                 style={{
                   width: '205px',
                   padding: '7px 7px 11px',
@@ -1202,7 +1202,7 @@ export default function ScrapbookBook({
           )}
 
           {/* ======================================================= */}
-          {/* PAGE 3: PAMERAN 03 — 5 POTRET KENANGAN DESY EIRLEA DRISELLE (INTERACTIVE SHOWCASE) */}
+          {/* PAGE 3: PAMERAN 03 — 6 POTRET KENANGAN ALFIN (INTERACTIVE SHOWCASE) */}
           {/* ======================================================= */}
           {currentPage === 3 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -1284,7 +1284,7 @@ export default function ScrapbookBook({
                     flex: 1,
                   }}
                 >
-                  {desyPhotos.map((p, idx) => (
+                  {alfinPhotos.map((p, idx) => (
                     <button
                       key={p.id}
                       onClick={() => handleSelectPhoto(idx)}
@@ -1408,7 +1408,7 @@ export default function ScrapbookBook({
 
               {/* Active Polaroid Card Display with Touch Swipe Support */}
               {(() => {
-                const currentPhoto = desyPhotos[activePhotoIdx];
+                const currentPhoto = alfinPhotos[activePhotoIdx];
                 return (
                   <div
                     key={`polaroid-active-${currentPhoto.id}`}
@@ -1425,9 +1425,9 @@ export default function ScrapbookBook({
                       const deltaY = e.changedTouches[0].clientY - photoCardTouchStartYRef.current;
                       if (Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY)) {
                         if (deltaX < 0) {
-                          handleSelectPhoto((activePhotoIdx + 1) % desyPhotos.length);
+                          handleSelectPhoto((activePhotoIdx + 1) % alfinPhotos.length);
                         } else {
-                          handleSelectPhoto(activePhotoIdx > 0 ? activePhotoIdx - 1 : desyPhotos.length - 1);
+                          handleSelectPhoto(activePhotoIdx > 0 ? activePhotoIdx - 1 : alfinPhotos.length - 1);
                         }
                       }
                     }}
@@ -1545,7 +1545,7 @@ export default function ScrapbookBook({
                     margin: 0,
                   }}
                 >
-                  {desyPhotos[activePhotoIdx].caption}
+                  {alfinPhotos[activePhotoIdx].caption}
                 </p>
               </div>
 
@@ -1559,7 +1559,7 @@ export default function ScrapbookBook({
                 }}
               >
                 <button
-                  onClick={() => handleSelectPhoto(activePhotoIdx > 0 ? activePhotoIdx - 1 : desyPhotos.length - 1)}
+                  onClick={() => handleSelectPhoto(activePhotoIdx > 0 ? activePhotoIdx - 1 : alfinPhotos.length - 1)}
                   style={{
                     background: '#ffffff',
                     border: '1px solid #ffd1dc',
@@ -1578,11 +1578,11 @@ export default function ScrapbookBook({
                 </button>
 
                 <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#ff4d6d' }}>
-                  {activePhotoIdx + 1} / {desyPhotos.length}
+                  {activePhotoIdx + 1} / {alfinPhotos.length}
                 </span>
 
                 <button
-                  onClick={() => handleSelectPhoto((activePhotoIdx + 1) % desyPhotos.length)}
+                  onClick={() => handleSelectPhoto((activePhotoIdx + 1) % alfinPhotos.length)}
                   style={{
                     background: '#ffffff',
                     border: '1px solid #ffd1dc',
@@ -1743,7 +1743,7 @@ export default function ScrapbookBook({
                       Lagu Spesial 2027 🎵
                     </p>
                     <p style={{ fontSize: '0.66rem', color: 'rgba(255,255,255,0.75)', margin: '0 0 4px 0' }}>
-                      New Year Soundtrack · For Desy 🤍
+                      New Year Soundtrack · For Alfin 🤍
                     </p>
 
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '2px', height: '12px' }}>
@@ -1989,7 +1989,7 @@ export default function ScrapbookBook({
                       <div
                         key="letter-polaroid-foto-6"
                         className="polaroid-card"
-                        onClick={() => handleOpenZoom(desyPhotos[5])}
+                        onClick={() => handleOpenZoom(alfinPhotos[5])}
                         style={{
                           width: '152px',
                           padding: '7px 7px 10px',
@@ -2229,7 +2229,7 @@ export default function ScrapbookBook({
                   HAPPY NEW YEAR 2027
                 </p>
                 <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', color: '#2e1c24', margin: '0 0 4px 0', fontStyle: 'italic' }}>
-                  Thank You for Staying, Desy...
+                  Thank You for Staying, Alfin...
                 </h4>
                 <p style={{ fontSize: '0.78rem', color: '#8c6571', margin: '0 0 8px 0' }}>
                   Terima kasih sudah menemani sepanjang 2026. Semoga 2027 membawa banyak kebahagiaan untuk kita berdua.
@@ -2687,7 +2687,7 @@ export default function ScrapbookBook({
                 margin: '0 0 6px 0',
               }}
             >
-              Selamat Tahun Baru, Desy! 🥂
+              Selamat Tahun Baru, Alfin! 🥂
             </h3>
             <p
               style={{

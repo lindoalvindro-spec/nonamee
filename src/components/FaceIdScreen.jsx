@@ -48,7 +48,7 @@ export default function FaceIdScreen({ onComplete }) {
 
     // 4. Timeline for biometric verification progression
     const timer1 = setTimeout(() => {
-      setStatusText('Memverifikasi Identitas: Desy Eirlea Driselle...');
+      setStatusText('Memverifikasi Identitas: Alfin...');
     }, 1200);
 
     const timer2 = setTimeout(() => {
@@ -207,7 +207,7 @@ export default function FaceIdScreen({ onComplete }) {
           }}
         />
 
-        {/* Center Target: Desy's Photo */}
+        {/* Center Target: Alfin's Photo */}
         <div
           ref={photoRef}
           style={{
@@ -222,7 +222,7 @@ export default function FaceIdScreen({ onComplete }) {
         >
           <img
             src="./gambar 1.jpeg"
-            alt="Desy Eirlea Driselle Face ID"
+            alt="Alfin Face ID"
             style={{
               width: '100%',
               height: '100%',
@@ -317,7 +317,7 @@ export default function FaceIdScreen({ onComplete }) {
           }}
         >
           {scanState === 'verified'
-            ? 'Selamat Tahun Baru 2027, Desy 🎆🤍'
+            ? 'Selamat Tahun Baru 2027, Alfin 🎆🤍'
             : 'Membuka kenangan tahun baru...'}
         </p>
       </div>

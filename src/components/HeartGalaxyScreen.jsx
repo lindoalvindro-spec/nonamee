@@ -265,7 +265,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             lineHeight: '1.2',
           }}
         >
-          Untuk DESY EIRLEA DRISELLE
+          Untuk ALFIN
         </h2>
 
         <p

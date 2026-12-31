@@ -290,7 +290,7 @@ export default function PasscodeScreen({ onUnlock }) {
               letterSpacing: '0.3px',
             }}
           >
-            For You, Desy 🤍
+            For You, Alfin 🤍
           </h2>
           <p
             style={{
