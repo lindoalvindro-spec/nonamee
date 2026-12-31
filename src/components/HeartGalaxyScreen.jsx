@@ -1,8 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import confetti from 'canvas-confetti';
-import { Heart, Sparkles, Music, ArrowRight } from 'lucide-react';
+import { Music, ArrowRight } from 'lucide-react';
+import FireworksCanvas from './FireworksCanvas';
 
 export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
   const containerRef = useRef(null);
@@ -13,39 +14,48 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
   const buttonRef = useRef(null);
 
   const [hasTapped, setHasTapped] = useState(false);
+  const [burstCount, setBurstCount] = useState(0);
 
-  // 1. Background Twinkling Stardust (50 stars scattered across universe)
-  const bgStars = Array.from({ length: 50 }).map((_, i) => ({
-    id: i,
-    top: `${Math.random() * 96}%`,
-    left: `${Math.random() * 96}%`,
-    size: Math.random() * 2.8 + 1.2,
-    duration: Math.random() * 3 + 1.5,
-    delay: Math.random() * 2.5,
-    opacity: Math.random() * 0.7 + 0.3,
-    color: i % 3 === 0 ? '#ffccd5' : i % 3 === 1 ? '#ffffff' : '#fce7f3',
-  }));
+  // 1. Background Twinkling Stardust (memoized so stars never jump on state change)
+  const bgStars = useMemo(
+    () =>
+      Array.from({ length: 50 }).map((_, i) => ({
+        id: i,
+        top: `${((i * 19.7 + 7) % 95) + 1}%`,
+        left: `${((i * 37.3 + 11) % 95) + 1}%`,
+        size: 1.2 + ((i * 17) % 10) * 0.25,
+        duration: 1.6 + ((i * 13) % 10) * 0.28,
+        delay: ((i * 7) % 10) * 0.25,
+        opacity: 0.35 + ((i * 11) % 10) * 0.06,
+        color: i % 3 === 0 ? '#ffd166' : i % 3 === 1 ? '#ffffff' : '#ffccd5',
+      })),
+    []
+  );
 
-  // 2. Curving Galactic Arm Stardust (Points along the spiral)
-  const spiralParticles = Array.from({ length: 45 }).map((_, i) => {
-    // Elliptical spiral formula
-    const t = (i / 45) * Math.PI * 2.2 - 0.4;
-    const a = 145; // x radius
-    const b = 65;  // y radius
-    const tilt = -0.32; // tilt angle in radians
-    const x0 = Math.cos(t) * a;
-    const y0 = Math.sin(t) * b;
-    // Rotate by tilt
-    const x = x0 * Math.cos(tilt) - y0 * Math.sin(tilt) + 160;
-    const y = x0 * Math.sin(tilt) + y0 * Math.cos(tilt) + 140;
-    return {
-      id: i,
-      cx: x + (Math.random() * 16 - 8),
-      cy: y + (Math.random() * 14 - 7),
-      r: Math.random() * 2 + 1,
-      opacity: Math.random() * 0.75 + 0.25,
-    };
-  });
+  // 2. Curving Galactic Arm Stardust (memoized along the elliptical spiral)
+  const spiralParticles = useMemo(
+    () =>
+      Array.from({ length: 45 }).map((_, i) => {
+        const t = (i / 45) * Math.PI * 2.2 - 0.4;
+        const a = 145;
+        const b = 65;
+        const tilt = -0.32;
+        const x0 = Math.cos(t) * a;
+        const y0 = Math.sin(t) * b;
+        const x = x0 * Math.cos(tilt) - y0 * Math.sin(tilt) + 160;
+        const y = x0 * Math.sin(tilt) + y0 * Math.cos(tilt) + 140;
+        const jitterX = (((i * 29) % 15) - 7);
+        const jitterY = (((i * 17) % 13) - 6);
+        return {
+          id: i,
+          cx: x + jitterX,
+          cy: y + jitterY,
+          r: 1 + ((i * 7) % 10) * 0.18,
+          opacity: 0.3 + ((i * 11) % 10) * 0.065,
+        };
+      }),
+    []
+  );
 
   useGSAP(() => {
     // Entrance animations
@@ -137,17 +147,17 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
   }, { scope: containerRef });
 
   const handleHeartTap = () => {
+    setBurstCount((c) => c + 1);
+    confetti({
+      particleCount: hasTapped ? 32 : 55,
+      spread: 85,
+      origin: { y: 0.48 },
+      colors: ['#ffd166', '#ff758f', '#ffffff', '#ffccd5', '#ff4d6d'],
+    });
+
     if (!hasTapped) {
       setHasTapped(true);
       if (onPlayMusic) onPlayMusic();
-
-      // Confetti burst of sparkling stars & hearts
-      confetti({
-        particleCount: 50,
-        spread: 80,
-        origin: { y: 0.5 },
-        colors: ['#ff758f', '#ffffff', '#ffccd5', '#ffd700', '#ff4d6d'],
-      });
 
       // Quick heart beat thump
       gsap.timeline()
@@ -196,7 +206,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
       }}
     >
       {/* Background Twinkling Space Stars */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 0 }}>
         {bgStars.map((s) => (
           <div
             key={s.id}
@@ -217,30 +227,40 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
         ))}
       </div>
 
-      {/* TOP HEADER (Matching Reference Video Exact Wording) */}
-      <div className="galaxy-header" style={{ textAlign: 'center', zIndex: 10, marginTop: '8px' }}>
+      {/* Live New Year Fireworks Canvas (tap open sky to launch petasan!) */}
+      <FireworksCanvas
+        active
+        intensity={hasTapped ? 'celebration' : 'ambient'}
+        interactive
+        burstSignal={burstCount}
+        style={{ zIndex: 1 }}
+      />
+
+      {/* TOP HEADER: New Year 2027 */}
+      <div className="galaxy-header" style={{ textAlign: 'center', zIndex: 10, marginTop: '6px', pointerEvents: 'none' }}>
         <p
           style={{
-            fontSize: '0.74rem',
-            letterSpacing: '3.5px',
-            color: 'rgba(255, 204, 213, 0.85)',
+            fontSize: '0.72rem',
+            letterSpacing: '3px',
+            color: '#ffe9a8',
             textTransform: 'uppercase',
             marginBottom: '6px',
             fontFamily: 'var(--font-body)',
-            fontWeight: '600',
+            fontWeight: '700',
+            textShadow: '0 0 12px rgba(255, 209, 102, 0.5)',
           }}
         >
-          SEBUAH SEMESTA KECIL UNTUKMU
+          🎆 SELAMAT TAHUN BARU 2027 🎆
         </p>
 
         <h2
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '2rem',
+            fontSize: '1.85rem',
             fontWeight: '700',
             color: '#ffffff',
-            letterSpacing: '0.5px',
-            textShadow: '0 0 20px rgba(255, 117, 143, 0.7), 0 0 35px rgba(255, 77, 109, 0.4)',
+            letterSpacing: '0.4px',
+            textShadow: '0 0 20px rgba(255, 117, 143, 0.7), 0 0 35px rgba(255, 209, 102, 0.35)',
             marginBottom: '4px',
             lineHeight: '1.2',
           }}
@@ -251,13 +271,13 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
         <p
           style={{
             fontFamily: 'var(--font-handwriting)',
-            fontSize: '1.35rem',
-            color: '#ff85a2',
-            letterSpacing: '0.5px',
+            fontSize: '1.3rem',
+            color: '#ff9ebb',
+            letterSpacing: '0.4px',
             textShadow: '0 0 10px rgba(255, 133, 162, 0.6)',
           }}
         >
-          Spesial Untukmu Sayang 🤍
+          Mari sambut 2027 bersama 🥂🤍
         </p>
       </div>
 
@@ -271,9 +291,9 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          cursor: 'pointer',
+          pointerEvents: 'none',
+          zIndex: 10,
         }}
-        onClick={handleHeartTap}
       >
         {/* SVG Curved Stardust Nebula Spiral Trail */}
         <svg
@@ -437,24 +457,24 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           🤍
         </div>
 
-        {/* ORBITING ROMANTIC PHRASES (Carefully Arranged Along the Orbit Curve) */}
+        {/* ORBITING ROMANTIC NEW YEAR PHRASES (No overlap on mobile) */}
         {/* Quote 1: Top Right */}
         <div
           className="orbit-quote"
           style={{
             position: 'absolute',
-            top: '20px',
-            right: '15px',
+            top: '8px',
+            right: '8px',
             fontFamily: 'var(--font-handwriting)',
-            fontSize: '1.08rem',
+            fontSize: '0.96rem',
             color: '#fff5f7',
-            textShadow: '0 0 12px rgba(255, 117, 143, 0.9), 0 2px 4px rgba(0,0,0,0.9)',
+            textShadow: '0 0 12px rgba(255, 209, 102, 0.8), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
           }}
         >
-          ✦ Tiap bintang mengingatkanku padamu
+          ✦ Tahun baru, masih dengan kamu
         </div>
 
         {/* Quote 2: Mid-Left */}
@@ -462,18 +482,18 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           className="orbit-quote"
           style={{
             position: 'absolute',
-            top: '78px',
-            left: '2px',
+            top: '56px',
+            left: '4px',
             fontFamily: 'var(--font-handwriting)',
-            fontSize: '1.08rem',
-            color: '#fff5f7',
-            textShadow: '0 0 12px rgba(255, 117, 143, 0.9), 0 2px 4px rgba(0,0,0,0.9)',
+            fontSize: '0.96rem',
+            color: '#ffe9a8',
+            textShadow: '0 0 12px rgba(255, 117, 143, 0.85), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
           }}
         >
-          ✦ Kamu pusat dari segalanya
+          ✦ Kamu tetap favoritku di 2027
         </div>
 
         {/* Quote 3: Bottom-Left */}
@@ -481,10 +501,10 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           className="orbit-quote"
           style={{
             position: 'absolute',
-            bottom: '18px',
-            left: '8px',
+            bottom: '34px',
+            left: '4px',
             fontFamily: 'var(--font-handwriting)',
-            fontSize: '1.08rem',
+            fontSize: '0.94rem',
             color: '#fff5f7',
             textShadow: '0 0 12px rgba(255, 117, 143, 0.9), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
@@ -500,23 +520,24 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           className="orbit-quote"
           style={{
             position: 'absolute',
-            bottom: '12px',
+            bottom: '4px',
             right: '6px',
             fontFamily: 'var(--font-handwriting)',
-            fontSize: '1.08rem',
-            color: '#fff5f7',
-            textShadow: '0 0 12px rgba(255, 117, 143, 0.9), 0 2px 4px rgba(0,0,0,0.9)',
+            fontSize: '0.94rem',
+            color: '#ffe9a8',
+            textShadow: '0 0 12px rgba(255, 209, 102, 0.8), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
           }}
         >
-          ✦ Kamu, seluruh semestaku
+          ✦ Semoga selalu bersama ✨
         </div>
 
         {/* CENTER 3D RADIANT GLOWING HEART */}
         <div
           ref={heartRef}
+          onClick={handleHeartTap}
           style={{
             position: 'relative',
             zIndex: 10,
@@ -525,6 +546,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             justifyContent: 'center',
             filter: 'drop-shadow(0 0 20px #ffffff) drop-shadow(0 0 45px #ff4d6d)',
             cursor: 'pointer',
+            pointerEvents: 'auto',
           }}
         >
           <svg viewBox="0 0 200 200" width="130" height="130">
@@ -553,23 +575,23 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
       </div>
 
       {/* FOOTER SECTION: INSTRUCTION OR PROCEED BUTTON */}
-      <div style={{ textAlign: 'center', zIndex: 10, width: '100%', maxWidth: '310px' }}>
+      <div style={{ textAlign: 'center', zIndex: 12, width: '100%', maxWidth: '320px' }}>
         {!hasTapped ? (
           <div className="tap-prompt" onClick={handleHeartTap} style={{ cursor: 'pointer' }}>
             <p
               style={{
                 fontFamily: 'var(--font-handwriting)',
-                fontSize: '1.4rem',
-                color: '#ff85a2',
-                letterSpacing: '0.8px',
+                fontSize: '1.35rem',
+                color: '#ffe9a8',
+                letterSpacing: '0.6px',
                 animation: 'pulseGlow 1.5s infinite alternate',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '6px',
               }}
             >
-              <span>ketukk dulu ya sayang</span>
-              <span style={{ fontSize: '1.2rem' }}>✨</span>
+              <span>ketuk hatinya atau langit buat petasan</span>
+              <span style={{ fontSize: '1.15rem' }}>🎆</span>
             </p>
           </div>
         ) : (
@@ -580,18 +602,19 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '5px 16px',
-                background: 'rgba(255, 117, 143, 0.15)',
-                border: '1px solid rgba(255, 182, 193, 0.4)',
+                padding: '5px 14px',
+                background: 'rgba(255, 209, 102, 0.14)',
+                border: '1px solid rgba(255, 209, 102, 0.45)',
                 borderRadius: '20px',
-                color: '#ffccd5',
-                fontSize: '0.82rem',
-                marginBottom: '14px',
-                boxShadow: '0 0 15px rgba(255, 117, 143, 0.25)',
+                color: '#ffe9a8',
+                fontSize: '0.78rem',
+                marginBottom: '12px',
+                boxShadow: '0 0 15px rgba(255, 209, 102, 0.25)',
+                whiteSpace: 'nowrap',
               }}
             >
               <Music size={14} className="animate-spin" />
-              <span>Lagu diputar spesial untukmu 🎵</span>
+              <span>Lagu diputar · Ketuk langit untuk petasan 🎆</span>
             </div>
 
             {/* Glowing CTA Button */}
@@ -601,10 +624,10 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
                 width: '100%',
                 background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%)',
                 color: '#ffffff',
-                border: '1.5px solid rgba(255, 255, 255, 0.7)',
-                padding: '14px 24px',
+                border: '1.5px solid rgba(255, 233, 168, 0.85)',
+                padding: '13px 20px',
                 borderRadius: '30px',
-                fontSize: '0.98rem',
+                fontSize: '0.94rem',
                 fontWeight: '700',
                 fontFamily: 'var(--font-body)',
                 cursor: 'pointer',
@@ -612,20 +635,21 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 8px 30px rgba(255, 77, 109, 0.6), 0 0 25px rgba(255, 117, 143, 0.5)',
+                whiteSpace: 'nowrap',
+                boxShadow: '0 8px 30px rgba(255, 77, 109, 0.55), 0 0 22px rgba(255, 209, 102, 0.3)',
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'scale(1.04)';
-                e.currentTarget.style.boxShadow = '0 10px 35px rgba(255, 77, 109, 0.8), 0 0 35px rgba(255, 143, 163, 0.7)';
+                e.currentTarget.style.boxShadow = '0 10px 35px rgba(255, 77, 109, 0.75), 0 0 32px rgba(255, 209, 102, 0.5)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'scale(1)';
-                e.currentTarget.style.boxShadow = '0 8px 30px rgba(255, 77, 109, 0.6), 0 0 25px rgba(255, 117, 143, 0.5)';
+                e.currentTarget.style.boxShadow = '0 8px 30px rgba(255, 77, 109, 0.55), 0 0 22px rgba(255, 209, 102, 0.3)';
               }}
             >
-              <span>Buka Buku Scrapbook Kenangan 📖</span>
-              <ArrowRight size={18} />
+              <span>Buka Scrapbook Tahun Baru 📖</span>
+              <ArrowRight size={17} style={{ flexShrink: 0 }} />
             </button>
           </div>
         )}

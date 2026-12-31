@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Check, Sparkles, Scan } from 'lucide-react';
+import { Check, Scan } from 'lucide-react';
 
 export default function FaceIdScreen({ onComplete }) {
   const containerRef = useRef(null);
@@ -44,6 +44,8 @@ export default function FaceIdScreen({ onComplete }) {
       stagger: 0.1,
     });
 
+    let fadeTween = null;
+
     // 4. Timeline for biometric verification progression
     const timer1 = setTimeout(() => {
       setStatusText('Memverifikasi Identitas: Desy Eirlea Driselle...');
@@ -67,8 +69,8 @@ export default function FaceIdScreen({ onComplete }) {
         duration: 0.4,
       });
 
-      // 5. Fade out to PITCH BLACK for the next galaxy screen
-      gsap.to(containerRef.current, {
+      // 5. Fade out to PITCH BLACK for the New Year fireworks screen
+      fadeTween = gsap.to(containerRef.current, {
         opacity: 0,
         backgroundColor: '#000000',
         duration: 0.8,
@@ -83,6 +85,7 @@ export default function FaceIdScreen({ onComplete }) {
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
+      if (fadeTween) fadeTween.kill();
     };
   }, { scope: containerRef });
 
@@ -120,7 +123,7 @@ export default function FaceIdScreen({ onComplete }) {
       >
         <Scan size={16} color="#ff758f" />
         <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#33222a', letterSpacing: '0.5px' }}>
-          Apple Face ID Security
+          New Year 2027 Access
         </span>
       </div>
 
@@ -218,7 +221,7 @@ export default function FaceIdScreen({ onComplete }) {
           }}
         >
           <img
-            src="/luc 1.jpeg"
+            src="./gambar 1.jpeg"
             alt="Desy Eirlea Driselle Face ID"
             style={{
               width: '100%',
@@ -314,8 +317,8 @@ export default function FaceIdScreen({ onComplete }) {
           }}
         >
           {scanState === 'verified'
-            ? 'Akses Diberikan untuk Desy Eirlea Driselle 🤍'
-            : 'Posisikan wajah di dalam bingkai'}
+            ? 'Selamat Tahun Baru 2027, Desy 🎆🤍'
+            : 'Membuka kenangan tahun baru...'}
         </p>
       </div>
     </div>

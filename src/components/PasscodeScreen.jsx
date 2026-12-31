@@ -1,7 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Heart, Delete, X, Sparkles, Lock } from 'lucide-react';
+import { Delete, X, Sparkles, Lock } from 'lucide-react';
 
 export default function PasscodeScreen({ onUnlock }) {
   const containerRef = useRef(null);
@@ -17,14 +17,18 @@ export default function PasscodeScreen({ onUnlock }) {
   const CORRECT_PIN = '111225';
   const PIN_LENGTH = 6;
 
-  const bgParticles = Array.from({ length: 16 }).map((_, i) => ({
-    id: i,
-    left: `${Math.random() * 92}%`,
-    size: Math.random() * 14 + 10,
-    duration: Math.random() * 6 + 5,
-    delay: Math.random() * 4,
-    symbol: i % 3 === 0 ? '🌸' : i % 3 === 1 ? '✨' : '💖',
-  }));
+  const bgParticles = useMemo(
+    () =>
+      Array.from({ length: 16 }).map((_, i) => ({
+        id: i,
+        left: `${6 + ((i * 5.8 + 3) % 86)}%`,
+        size: 11 + ((i * 7) % 11),
+        duration: 6 + ((i * 1.3) % 5),
+        delay: (i * 0.45) % 4,
+        symbol: i % 4 === 0 ? '🎆' : i % 4 === 1 ? '✨' : i % 4 === 2 ? '🥂' : '💖',
+      })),
+    []
+  );
 
   useGSAP(() => {
     const tl = gsap.timeline({ defaults: { ease: 'back.out(1.5)', duration: 0.7 } });
@@ -95,7 +99,7 @@ export default function PasscodeScreen({ onUnlock }) {
   };
 
   const verifyPin = (enteredPin) => {
-    if (enteredPin === CORRECT_PIN || enteredPin === '111225' || enteredPin === '1112' || enteredPin === '1234') {
+    if (enteredPin === CORRECT_PIN) {
       const tl = gsap.timeline();
       
       tl.to(dotsRef.current, {
@@ -259,6 +263,23 @@ export default function PasscodeScreen({ onUnlock }) {
 
         {/* Title Header */}
         <div ref={titleRef} style={{ textAlign: 'center', marginBottom: '18px' }}>
+          <p
+            style={{
+              fontSize: '0.66rem',
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              color: '#d97706',
+              fontWeight: '700',
+              marginBottom: '6px',
+              background: '#fef3c7',
+              padding: '2px 10px',
+              borderRadius: '12px',
+              display: 'inline-block',
+              border: '1px solid #fde68a',
+            }}
+          >
+            🎆 Happy New Year 2027
+          </p>
           <h2
             style={{
               fontSize: '1.45rem',
@@ -273,12 +294,12 @@ export default function PasscodeScreen({ onUnlock }) {
           </h2>
           <p
             style={{
-              fontSize: '0.85rem',
+              fontSize: '0.84rem',
               color: '#806b74',
               fontFamily: 'var(--font-body)',
             }}
           >
-            Enter our secret passcode
+            Enter our secret New Year passcode
           </p>
           <p
             style={{

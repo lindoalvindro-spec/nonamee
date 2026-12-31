@@ -12,17 +12,24 @@ import {
   X,
   RotateCcw,
   BookOpen,
-  Cake,
   Play,
   Pause,
 } from 'lucide-react';
+import FireworksCanvas from './FireworksCanvas';
 
-// Web Audio API helper for realistic paper flip sound
+// Reused Web Audio API context for realistic paper flip sound
+let flipAudioCtx = null;
 const playPageFlipSound = () => {
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
-    const ctx = new AudioContextClass();
+    if (!flipAudioCtx || flipAudioCtx.state === 'closed') {
+      flipAudioCtx = new AudioContextClass();
+    }
+    const ctx = flipAudioCtx;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
     const bufferSize = Math.floor(ctx.sampleRate * 0.16);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const output = buffer.getChannelData(0);
@@ -46,97 +53,52 @@ const playPageFlipSound = () => {
     gain.connect(ctx.destination);
 
     noise.start();
-  } catch (e) {
+  } catch {
     // AudioContext blocked until gesture, ignore safely
   }
 };
 
-// Love Letter Paragraphs with Word-by-Word Streaming Data
+// New Year 2027 Final Letter Paragraphs (verbatim) with Word-by-Word Streaming Data
 const rawLetterSections = [
-  {
-    id: 'intro',
-    type: 'p',
-    text: "Kalau kamu sudah sampai di halaman ini, berarti kamu sudah melihat sedikit demi sedikit kenangan yang kita punya. Mungkin semuanya terlihat sederhana. Hanya beberapa foto, beberapa halaman, dan lagu yang menemani. Tapi di balik semuanya, ada banyak waktu, pikiran, dan perasaan yang ingin aku sampaikan.",
-  },
-  {
-    id: 'h1',
-    type: 'accent_h',
-    text: "Aku ingin mengucapkan terima kasih.",
-  },
   {
     id: 'p1',
     type: 'p',
-    text: "Terima kasih karena sudah hadir dalam hidupku. Terima kasih karena sudah menjadi tempatku bercerita, tertawa, mengeluh, bahkan diam tanpa harus menjelaskan apa pun. Kehadiranmu membuat hari-hariku terasa berbeda. Banyak hal yang dulunya terasa biasa saja, sekarang menjadi sesuatu yang selalu ingin kuingat karena ada kamu di dalamnya.",
+    text: "happy newyear yyaa sayang kuu.. kata kata dari aku pertama adalahh aku ga nyangka dari yang kita ketemu di 2026 ternyata kita bisa lewatin bersama sampe di 2027, tapii disisi lain aku juga bahagia dongg pastinya. aku harap di tahun ini semua hal di lancarkan buat kamu dan semakin banyak kebaikan datang ke kamu dari berbagai arah sehat sehat selalu ya sayangg biar bisa terus sama akuu.",
   },
   {
     id: 'p2',
     type: 'p',
-    text: "Aku sering memperhatikan hal-hal kecil tentangmu. Cara kamu tersenyum ketika sedang benar-benar bahagia. Pose andalanmu ketika berfoto. Tatapanmu yang mungkin terlihat jutek bagi orang lain, tapi justru selalu terlihat menggemaskan di mataku. Cara kamu memakai kebaya yang membuatku selalu terpana. Semua itu mungkin terlihat sederhana, tapi entah kenapa selalu berhasil membuatku semakin menyayangimu.",
-  },
-  {
-    id: 'h2',
-    type: 'accent_h',
-    text: "Aku juga ingin meminta maaf.",
+    text: "yang selanjutnya aku mau banyak banyak berterimakasih ke kamuu, terimakasih karena udah hadir dan jadisalah satu orang yang punya tempat spesial di hari hari aku. aku seneng beruntung dan ga nyesel sedikitpun karena bisa kenal ketemu dan jadi pacar kamu, kita saling cerita, tawa, bahkan saling sedih dan banyak hal hal kecil bareng kamu bakalan selalu aku inget dan gaakan pernah aku lupain semua hal yang udah pernah kita lakuin bareng bareng, aku harap kamu juga selalu ingat yaa sayangg.",
   },
   {
     id: 'p3',
     type: 'p',
-    text: "Mungkin ada waktu ketika aku mengecewakanmu. Ada kata-kata yang kurang baik, sikap yang kurang peka, atau keputusan yang membuatmu sedih. Aku tidak bisa mengubah apa yang sudah terjadi, tetapi aku ingin terus belajar supaya bisa menjadi seseorang yang lebih baik untukmu. Bukan karena aku harus sempurna, tetapi karena kamu pantas mendapatkan seseorang yang selalu berusaha.",
+    text: "semoga dan harapan aku kita bisa terus saling ada, saling dukung, dan tetap jadi tempat nyaman untuk pulang satu sama lain dan yang pastinya harapan terbesar aku adalah kita bisa melewati tahun tahun selanjutnya dengan tetap bersama sama selamanya bukan cuma di tahun besok ini aja, aku pun juga gatau ke kedepannya akan kayak gimanaa seng, tapi aku harap apa pun yang ada di antara kita selalu membawa hal baik untuk kita dan kehidupan kita berdua aamiinn.",
   },
   {
     id: 'p4',
     type: 'p',
-    text: "Aku tidak tahu bagaimana masa depan akan berjalan. Akan ada hari-hari yang mudah, dan mungkin ada juga hari-hari yang sulit. Tapi satu hal yang ingin selalu kuusahakan adalah tetap memilihmu, setiap hari, dalam keadaan apa pun.",
+    text: "dan ini adalah khusus permintaan maaf aku, maafin aku ya sayang aku juga merasa kok kalau aku akhir akhir ini banyak bikin kamu kecewa dari banyak hal dan mungkin makin kesini kamu merasa aku ga rispek banget ke kamu makanya kamu marah betmut sebagainya, tapi aslinya itu semua yang kamu pikirin ga bener. aku harap aku bisajadi pasangan yang lebii baik lagi untuk kamu dan untuk kita kedepannya aku bisa nenangin kamu bisa nurunin ego biar kita ga ego lawan ego terus ga berantem terus kayak akhir akhir ini.. :(( aku sebenernya sedi banget tapi disisi lain aku juga tau aku harus ada perbaikan diri dan ini jadi evaluasi buat aku biar hubungan kita tetap baik baik aja aku gabisa egois atau ego aku yang terlalu tinggi, tetep sama sama aku terus juga ya sayang jangan perna lelah saling memaafkan saling memperbaiki aku juga bukan pasangan sempurna yang mungkin kamu pikir di awal hubungan aku bakal begitu maafin aku tapi aku yakin bahwa pasangan sempurna itu di bentuk bukan terus terusan di cari, aku mau kita terus menjadi kita apapun rintangannya.",
   },
   {
     id: 'p5',
     type: 'p',
-    text: "Hadiah kecil ini mungkin tidak sempurna. Tampilannya mungkin belum seindah yang kamu bayangkan saat pertama kali melihatnya. Tapi sama seperti hubungan kita, semuanya dibuat sedikit demi sedikit, diperbaiki pelan-pelan, dan dijaga dengan sepenuh hati.",
+    text: "masii banyak hal yang belum kita lakuin bersama tetap disini buat wujudin semua wishlist kita ya sayang.. tegur aku kalau salah marahin aku kalau salah kalau keras kepala kalau ga ngedengerin kamu itu bukti kalau aku salah dan kamu masi sayang sama akuu. aku juga mau kita samasama kurangin silent treatment saling terbuka misal butuh waktu butuh di bujuk karena aku sadar kalau ternyata di silent treatment itu gaenak ya seng, aku selama ini selalu diemin orang kalau sakit hati tapi aku gamau lagi kayak gitu terutama ke kamu.",
   },
   {
-    id: 'p6',
+    id: 's_close',
     type: 'p',
-    text: "Semoga setiap foto di sini bisa mengingatkanmu bahwa ada seseorang yang selalu mengagumimu, bahkan di saat kamu merasa biasa-biasa saja.",
-  },
-  {
-    id: 'b1',
-    type: 'bullet',
-    text: "✦ Terima kasih sudah menjadi dirimu sendiri.",
-  },
-  {
-    id: 'b2',
-    type: 'bullet',
-    text: "✦ Terima kasih sudah bertahan sejauh ini bersamaku.",
-  },
-  {
-    id: 'b3',
-    type: 'bullet',
-    text: "✦ Dan terima kasih karena masih memberiku kesempatan untuk terus berjalan di sampingmu.",
+    text: "hum apalagii ya sayangg?? uda de kayaknya segitu aja bingung mau ungkapin apaagii ehee,",
   },
   {
     id: 's_love',
     type: 'signoff_love',
-    text: "Aku sayang kamu.",
-  },
-  {
-    id: 's_today',
-    type: 'signoff_sub',
-    text: "Hari ini.",
-  },
-  {
-    id: 's_tomorrow',
-    type: 'signoff_sub',
-    text: "Besok.",
-  },
-  {
-    id: 's_forever',
-    type: 'signoff_sub',
-    text: "Dan selamanya.",
+    text: "iloveyouu so much sayangg",
   },
   {
     id: 's_heart',
     type: 'signoff_heart',
-    text: "🤍",
+    text: "🩷🤍💞💞🤍🤍",
   },
 ];
 
@@ -164,7 +126,7 @@ export default function ScrapbookBook({
   const pageSheetRef = useRef(null);
   const shadowOverlayRef = useRef(null);
 
-  // Pages: 0: Cover, 1: Pameran 1, 2: Pameran 2, 3: Polaroid Gallery, 4: Music/Lagu, 5: Surat, 6: Penutup & Lilin
+  // Pages: 0: Cover, 1: Pameran 1, 2: Pameran 2, 3: Polaroid Gallery, 4: Music/Lagu, 5: Surat, 6: Petasan & Harapan 2027
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
@@ -185,9 +147,10 @@ export default function ScrapbookBook({
   const [visibleWordCount, setVisibleWordCount] = useState(0);
   const typingTimerRef = useRef(null);
 
-  // Birthday cake state (Page 6)
-  const [showCakeModal, setShowCakeModal] = useState(false);
-  const [candleBlown, setCandleBlown] = useState(false);
+  // New Year 2027 fireworks finale state (Page 6)
+  const [showFireworksModal, setShowFireworksModal] = useState(false);
+  const [fireworksBurst, setFireworksBurst] = useState(0);
+  const [fireworksSound, setFireworksSound] = useState(true);
 
   // Touch swipe handling
   const touchStartXRef = useRef(0);
@@ -196,71 +159,88 @@ export default function ScrapbookBook({
   const totalPages = 7;
 
   const pageNames = [
-    { id: 0, label: 'Sampul', icon: '🎀' },
-    { id: 1, label: 'Kenalan', icon: '🌸' },
-    { id: 2, label: 'Memori', icon: '🌸' },
-    { id: 3, label: '5 Potret', icon: '📸' },
+    { id: 0, label: 'Sampul', icon: '🎆' },
+    { id: 1, label: 'Awal 2026', icon: '✨' },
+    { id: 2, label: 'Wisuda', icon: '🎓' },
+    { id: 3, label: '6 Potret', icon: '📸' },
     { id: 4, label: 'Lagu Kita', icon: '🎵' },
     { id: 5, label: 'Surat Cinta', icon: '💌' },
-    { id: 6, label: 'Harapan', icon: '✨' },
+    { id: 6, label: 'Petasan', icon: '🎆' },
   ];
 
-  // The 5 Special Photos with their exact quotes requested by user
+  // The 6 Special Photos in requested timeline order (gambar 6, 5, 4, 3, 2, 7)
   const desyPhotos = [
     {
       id: 1,
-      image: '/luc 1.jpeg',
-      tabLabel: '1. Senja',
-      title: 'Pesona Pertama',
-      caption: 'Kamu selalu cantik dalam keadaan apa pun, tapi entah kenapa, di foto ini aku benar-benar terpukau',
-      date: 'Senja di Tepi Pantai',
-      stamp: 'TERPUKAU 🌸',
+      image: './gambar 6.jpeg',
+      tabLabel: '1. 22 May',
+      title: 'First Time Boncengan',
+      caption: 'kamu inget gaa kalau ini tuh first time kita boncengan pas mau acara kumpul di masjid? wkwk lucu aku paling inget kita muter muter karena ngira belum mulai, terus juga pas disana kamu bolak balik ambilin aku makanan minuman bahkan kamu lindungin aku. makasih ya',
+      date: '22 May 2026',
+      stamp: '22 MAY 26',
       pinColor: '#ff758f',
       accentColor: '#ffe4ea',
+      rotation: -2,
     },
     {
       id: 2,
-      image: '/luc 2.jpeg',
-      tabLabel: '2. Pose Andalan',
-      title: 'Pose Andalan',
-      caption: 'Pose andalan kamu... dan entah kenapa, aku nggak pernah bosan melihatnya.',
-      date: 'Suasana Hangat Kafe',
-      stamp: 'FAVORITE ♡',
-      pinColor: '#ffd700',
+      image: './gambar 5.jpeg',
+      tabLabel: '2. 11 Juni',
+      title: 'Acara Wisuda',
+      caption: 'ini pas kamu dateng ke acara wisuda akuu',
+      date: '11 Juni 2026',
+      stamp: '11 JUN 26 🎓',
+      pinColor: '#d97706',
       accentColor: '#fef3c7',
+      rotation: 1.8,
     },
     {
       id: 3,
-      image: '/luc 3.jpeg',
-      tabLabel: '3. Menggemaskan',
-      title: 'Hangat & Menggemaskan',
-      caption: 'Mungkin bagi orang lain kamu terlihat sedikit judes. Tapi yang aku lihat justru seseorang yang sangat menggemaskan. Tatapanmu mungkin terlihat tenang, tapi bagiku selalu terasa hangat',
-      date: 'Hammock di Bawah Teduh',
-      stamp: 'SO SWEET ✨',
-      pinColor: '#10b981',
-      accentColor: '#dcfce7',
+      image: './gambar 4.jpeg',
+      tabLabel: '3. 12 Juni',
+      title: 'First Fresh Flower',
+      caption: 'ini aku ga nyangka kamu bakal bawain aku bunga beneran, first fresh flower aku dari kamu. makasih yaa',
+      date: '12 Juni 2026',
+      stamp: 'FLOWER 🌸',
+      pinColor: '#0ea5e9',
+      accentColor: '#e0f2fe',
+      rotation: -1.6,
     },
     {
       id: 4,
-      image: '/luc 4.jpeg',
-      tabLabel: '4. Idulfitri',
-      title: 'Hari Kemenangan',
-      caption: 'Hari itu adalah Idulfitri, tapi yang paling aku ingat justru kamu. Tetap dengan pose andalanmu, tetap berhasil membuatku tersenyum setiap kali melihatnya',
-      date: 'Momen Idulfitri',
-      stamp: 'IDULFITRI 🤍',
-      pinColor: '#0ea5e9',
-      accentColor: '#e0f2fe',
+      image: './gambar 3.jpeg',
+      tabLabel: '4. 24 Juni',
+      title: 'Day 1 Kita Pacaran',
+      caption: 'ini sehari setelah kamu nembak aku alias day 1 kita pacaran. aku bilang aku suka keramm pas haid terus kamu bawain aku hand warmer, makasi yaa. terus ini aku tiba tiba aja ngabarin aku mau ke bandung wkww',
+      date: '24 Juni 2026',
+      stamp: 'DAY 1 ♡',
+      pinColor: '#10b981',
+      accentColor: '#dcfce7',
+      rotation: 2,
     },
     {
       id: 5,
-      image: '/luc 5.jpeg',
-      tabLabel: '5. Gaun Anggun',
-      title: 'Bidadari yang Bersinar',
-      caption: 'Melihatmu mengenakan gaun ini benar-benar membuatku terpana. Bukan hanya karena penampilannya, tetapi karena setiap senyummu selalu berhasil membuat semuanya terasa lebih indah',
-      date: 'Malam Istimewa',
-      stamp: 'ANGGUN 👑',
+      image: './gambar 2.jpeg',
+      tabLabel: '5. 28 Juni',
+      title: 'Surprise Pulang Bandung',
+      caption: 'ini pas aku pulang dari bandung eh tiba tiba kamu bilang mau ngasi aku surprise dan ternyata kamu ngasi aku bunga lagi. lucuu',
+      date: '28 Juni 2026',
+      stamp: 'SURPRISE ✨',
       pinColor: '#f59e0b',
       accentColor: '#fef3c7',
+      rotation: -1.8,
+    },
+    {
+      id: 6,
+      image: './gambar 7.jpeg',
+      tabLabel: '6. 14 July',
+      title: 'First Time Ngedate',
+      caption: 'ini first time kita ngedate',
+      date: '14 July 2026',
+      stamp: 'FIRST DATE',
+      pinColor: '#ec4899',
+      accentColor: '#fce7f3',
+      rotation: 1.5,
     },
   ];
 
@@ -527,24 +507,25 @@ export default function ScrapbookBook({
     }, 55);
   };
 
-  // Birthday cake handlers (Page 6)
-  const handleOpenCake = () => {
-    setShowCakeModal(true);
+  // New Year 2027 fireworks finale handlers (Page 6)
+  const handleOpenFireworks = () => {
+    setShowFireworksModal(true);
+    setFireworksBurst((c) => c + 1);
     confetti({
-      particleCount: 90,
-      spread: 80,
-      origin: { y: 0.55 },
-      colors: ['#ff758f', '#ffccd5', '#ffffff', '#ffd700', '#ff4d6d'],
+      particleCount: 110,
+      spread: 95,
+      origin: { y: 0.52 },
+      colors: ['#ffd166', '#ff758f', '#ffffff', '#ffe9a8', '#c7d2fe'],
     });
   };
 
-  const handleBlowCandle = () => {
-    setCandleBlown(true);
+  const handleLaunchMoreFireworks = () => {
+    setFireworksBurst((c) => c + 1);
     confetti({
-      particleCount: 130,
-      spread: 100,
-      origin: { y: 0.5 },
-      colors: ['#ff758f', '#10b981', '#ffffff', '#ffd700', '#f472b6'],
+      particleCount: 95,
+      spread: 105,
+      origin: { y: 0.45 },
+      colors: ['#ffd166', '#ff4d6d', '#ffffff', '#f9a8d4', '#7dd3fc'],
     });
   };
 
@@ -736,12 +717,12 @@ export default function ScrapbookBook({
             maxHeight: '100%',
             marginLeft: '12px',
             background: currentPage === 0
-              ? 'linear-gradient(145deg, #ff85a2 0%, #ff5c7a 50%, #d43d5e 100%)'
+              ? 'linear-gradient(155deg, #1b1035 0%, #3b1347 52%, #7d1d4d 100%)'
               : '#fffefc',
             color: currentPage === 0 ? '#ffffff' : '#2e1c24',
             borderRadius: '14px',
             boxShadow: '0 10px 30px rgba(255, 117, 143, 0.2), inset 12px 0 16px rgba(0,0,0,0.03)',
-            border: currentPage === 0 ? '3px double #ffd1dc' : '1px solid #f3d7e0',
+            border: currentPage === 0 ? '3px double #ffe9a8' : '1px solid #f3d7e0',
             position: 'relative',
             zIndex: 10,
             overflowY: 'auto',
@@ -771,7 +752,7 @@ export default function ScrapbookBook({
           />
 
           {/* ======================================================= */}
-          {/* PAGE 0: HARDCOVER SCRAPBOOK COVER (SAMPUL BUKU) */}
+          {/* PAGE 0: HARDCOVER NEW YEAR 2027 COVER (SAMPUL BUKU) */}
           {/* ======================================================= */}
           {currentPage === 0 && (
             <div
@@ -784,42 +765,53 @@ export default function ScrapbookBook({
                 minHeight: '100%',
                 padding: '16px 4px',
                 position: 'relative',
+                overflow: 'hidden',
               }}
             >
-              <div style={{ position: 'absolute', top: '4px', left: '4px', fontSize: '1.1rem', opacity: 0.8 }}>🌸</div>
-              <div style={{ position: 'absolute', top: '4px', right: '4px', fontSize: '1.1rem', opacity: 0.8 }}>✨</div>
-              <div style={{ position: 'absolute', bottom: '4px', left: '4px', fontSize: '1.1rem', opacity: 0.8 }}>🤍</div>
-              <div style={{ position: 'absolute', bottom: '4px', right: '4px', fontSize: '1.1rem', opacity: 0.8 }}>🌸</div>
+              <FireworksCanvas
+                active
+                intensity="ambient"
+                style={{ zIndex: 0, borderRadius: '12px' }}
+              />
+
+              <div style={{ position: 'absolute', top: '6px', left: '6px', fontSize: '1.1rem', opacity: 0.9, zIndex: 2 }}>✨</div>
+              <div style={{ position: 'absolute', top: '6px', right: '6px', fontSize: '1.1rem', opacity: 0.9, zIndex: 2 }}>🎆</div>
+              <div style={{ position: 'absolute', bottom: '6px', left: '6px', fontSize: '1.1rem', opacity: 0.9, zIndex: 2 }}>🤍</div>
+              <div style={{ position: 'absolute', bottom: '6px', right: '6px', fontSize: '1.1rem', opacity: 0.9, zIndex: 2 }}>🥂</div>
 
               <div
                 style={{
-                  width: '48px',
-                  height: '48px',
+                  width: '50px',
+                  height: '50px',
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, #ffe4a0 0%, #d4a034 70%, #9e7215 100%)',
-                  boxShadow: '0 4px 12px rgba(212, 160, 52, 0.4), inset 0 2px 4px #ffffff',
+                  background: 'radial-gradient(circle, #fff3c4 0%, #f59e0b 65%, #92400e 100%)',
+                  boxShadow: '0 4px 16px rgba(255, 209, 102, 0.5), inset 0 2px 4px #ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '1.5rem',
                   marginBottom: '12px',
-                  border: '2px solid #ffffff',
+                  border: '2px solid #fff8dc',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
               >
-                🎀
+                🎆
               </div>
 
               <div
                 style={{
-                  border: '2px double rgba(255, 255, 255, 0.85)',
+                  border: '2px double rgba(255, 233, 168, 0.85)',
                   borderRadius: '14px',
                   padding: '18px 12px',
-                  background: 'rgba(255, 255, 255, 0.12)',
-                  backdropFilter: 'blur(3px)',
-                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.15)',
+                  background: 'rgba(20, 8, 34, 0.52)',
+                  backdropFilter: 'blur(4px)',
+                  boxShadow: '0 8px 26px rgba(0, 0, 0, 0.3)',
                   width: '100%',
                   maxWidth: '290px',
                   marginBottom: '16px',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
               >
                 <p
@@ -828,33 +820,32 @@ export default function ScrapbookBook({
                     fontSize: '0.68rem',
                     letterSpacing: '2.5px',
                     textTransform: 'uppercase',
-                    color: '#ffe5ec',
+                    color: '#ffe9a8',
                     fontWeight: '700',
                     marginBottom: '6px',
                   }}
                 >
-                  SPECIAL MEMORY SCRAPBOOK
+                  HAPPY NEW YEAR 2027
                 </p>
 
                 <h1
+                  className="new-year-gold-text"
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '1.65rem',
+                    fontSize: '1.68rem',
                     fontWeight: '700',
                     lineHeight: '1.25',
-                    color: '#ffffff',
-                    textShadow: '0 2px 10px rgba(0,0,0,0.25)',
                     marginBottom: '6px',
                   }}
                 >
-                  Desy's Memory Book
+                  Desy&apos;s 2027 Memory Book
                 </h1>
 
                 <div
                   style={{
                     height: '2px',
-                    width: '50px',
-                    background: '#ffe5ec',
+                    width: '54px',
+                    background: 'linear-gradient(90deg, transparent, #ffe9a8, transparent)',
                     margin: '6px auto 8px',
                     borderRadius: '2px',
                   }}
@@ -874,41 +865,42 @@ export default function ScrapbookBook({
                 <p
                   style={{
                     fontFamily: 'var(--font-body)',
-                    fontSize: '0.74rem',
-                    color: '#ffe5ec',
+                    fontSize: '0.73rem',
+                    color: '#fde68a',
                     fontStyle: 'italic',
                   }}
                 >
-                  Dibuat dengan seluruh ketulusan & cinta 🤍
+                  Menutup 2026 penuh syukur, menyambut 2027 bersama ✨
                 </p>
               </div>
 
               <button
                 onClick={handleNextPage}
                 style={{
-                  background: 'linear-gradient(135deg, #ffffff 0%, #fff0f5 100%)',
-                  color: '#c9184a',
+                  background: 'linear-gradient(135deg, #fff8dc 0%, #ffe9a8 100%)',
+                  color: '#4c1d3d',
                   border: '2px solid #ffffff',
                   borderRadius: '28px',
-                  padding: '11px 24px',
-                  fontSize: '0.9rem',
+                  padding: '10px 22px',
+                  fontSize: '0.88rem',
                   fontWeight: '700',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.25)',
-                  animation: 'pulseGlow 2s infinite alternate',
+                  gap: '7px',
+                  boxShadow: '0 6px 22px rgba(255, 209, 102, 0.35)',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
               >
                 <span>Buka Halaman Pertama 📖</span>
-                <Sparkles size={15} color="#c9184a" />
+                <Sparkles size={15} color="#b45309" />
               </button>
             </div>
           )}
 
           {/* ======================================================= */}
-          {/* PAGE 1: PAMERAN 01 — AWAL KISAH & FOTO 1 (SENJA) */}
+          {/* PAGE 1: PAMERAN 01 — AWAL 2027 & FOTO 1 (LANGIT BIRU) */}
           {/* ======================================================= */}
           {currentPage === 1 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -916,37 +908,37 @@ export default function ScrapbookBook({
               <div
                 style={{
                   display: 'inline-block',
-                  padding: '8px 16px',
-                  borderRadius: '18px',
+                  padding: '6px 14px',
+                  borderRadius: '16px',
                   border: '2px double #b05d6f',
                   background: '#fff9fa',
                   boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
-                  PAMERAN 01
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                  PAMERAN 01 · 22 MAY 2026
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#2e1c24', margin: '0 0 2px 0', lineHeight: 1.25 }}>
-                  Awalan baru buat aku yaitu kenal kamu lebih dalam
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#2e1c24', margin: '0 0 2px 0', lineHeight: 1.2 }}>
+                  First time kita boncengan
                 </h3>
-                <p style={{ fontSize: '0.68rem', color: '#8c6571', margin: 0, fontStyle: 'italic' }}>
-                  Kenangan Manis Bersamamu 🤍
+                <p style={{ fontSize: '0.66rem', color: '#8c6571', margin: 0, fontStyle: 'italic' }}>
+                  Urutan 1 · 22 May 2026 🤍
                 </p>
               </div>
 
-              {/* Centerpiece Polaroid: Foto 1 (Sunset Pantai) */}
+              {/* Centerpiece Polaroid: Urutan 1 (gambar 6) */}
               <div
                 className="polaroid-card"
                 onClick={() => handleOpenZoom(desyPhotos[0])}
                 style={{
-                  width: '215px',
-                  padding: '8px 8px 14px',
+                  width: '200px',
+                  padding: '7px 7px 11px',
                   transform: 'rotate(-2deg)',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                 }}
               >
                 {/* 3D Pushpin */}
@@ -956,8 +948,8 @@ export default function ScrapbookBook({
                     top: '-8px',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    width: '16px',
-                    height: '16px',
+                    width: '15px',
+                    height: '15px',
                     borderRadius: '50%',
                     background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #ff758f 50%, #991b1b 100%)',
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
@@ -968,9 +960,9 @@ export default function ScrapbookBook({
 
                 <div style={{ position: 'relative' }}>
                   <img
-                    src="/luc 1.jpeg"
-                    alt="Desy 1"
-                    style={{ width: '100%', height: '175px', objectFit: 'cover', borderRadius: '4px' }}
+                    src="./gambar 6.jpeg"
+                    alt="First time boncengan 22 May 2026"
+                    style={{ width: '100%', height: '148px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '4px', display: 'block' }}
                   />
                   <div
                     style={{
@@ -994,14 +986,14 @@ export default function ScrapbookBook({
                 <p
                   style={{
                     fontFamily: 'var(--font-handwriting)',
-                    fontSize: '0.98rem',
+                    fontSize: '0.92rem',
                     color: '#704250',
                     textAlign: 'center',
-                    marginTop: '6px',
-                    lineHeight: '1.3',
+                    marginTop: '5px',
+                    lineHeight: '1.2',
                   }}
                 >
-                  "Kamu selalu cantik dalam keadaan apa pun, tapi entah kenapa, di foto ini aku benar-benar terpukau" 🌸
+                  22 May 2026 · muter-muter ke masjid wkwk
                 </p>
               </div>
 
@@ -1011,21 +1003,21 @@ export default function ScrapbookBook({
                   background: '#fefcf8',
                   border: '1px solid #ebd9df',
                   borderRadius: '10px',
-                  padding: '10px 12px 10px 16px',
+                  padding: '9px 11px 9px 24px',
                   width: '100%',
                   maxWidth: '290px',
                   boxShadow: '0 3px 10px rgba(0,0,0,0.04)',
                   position: 'relative',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                 }}
               >
                 <div
                   style={{
                     position: 'absolute',
                     top: '-6px',
-                    left: '14px',
-                    width: '10px',
-                    height: '20px',
+                    left: '9px',
+                    width: '9px',
+                    height: '18px',
                     border: '2px solid #d4af37',
                     borderRadius: '4px',
                     zIndex: 10,
@@ -1034,13 +1026,13 @@ export default function ScrapbookBook({
                 <p
                   style={{
                     fontFamily: 'var(--font-handwriting)',
-                    fontSize: '1.05rem',
+                    fontSize: '0.96rem',
                     color: '#4a2c38',
-                    lineHeight: '1.3',
+                    lineHeight: '1.26',
                     margin: 0,
                   }}
                 >
-                  "Dari awal kita saling sapa, ada ketenangan yang gak pernah aku rasakan sebelumnya. Setiap cerita kecil bersamamu adalah lembaran baru yang ingin terus kubaca selamanya."
+                  kamu inget gaa kalau ini tuh first time kita boncengan pas mau acara kumpul di masjid? wkwk lucu aku paling inget kita muter muter karena ngira belum mulai, terus juga pas disana kamu bolak balik ambilin aku makanan minuman bahkan kamu lindungin aku. makasih ya
                 </p>
               </div>
 
@@ -1051,7 +1043,7 @@ export default function ScrapbookBook({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   fontWeight: '600',
                   color: '#ff4d6d',
                   cursor: 'pointer',
@@ -1061,13 +1053,13 @@ export default function ScrapbookBook({
                 }}
               >
                 <span>Balik ke Pameran 02</span>
-                <ChevronRight size={15} />
+                <ChevronRight size={14} />
               </div>
             </div>
           )}
 
           {/* ======================================================= */}
-          {/* PAGE 2: PAMERAN 02 — FIRST DATE & FOTO 2 (POSE ANDALAN KAFE) */}
+          {/* PAGE 2: PAMERAN 02 — 11 JUNI 2026 (WISUDA, gambar 5) */}
           {/* ======================================================= */}
           {currentPage === 2 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -1075,22 +1067,22 @@ export default function ScrapbookBook({
               <div
                 style={{
                   display: 'inline-block',
-                  padding: '8px 16px',
-                  borderRadius: '18px',
+                  padding: '6px 14px',
+                  borderRadius: '16px',
                   border: '2px double #b05d6f',
                   background: '#fff9fa',
                   boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
-                  PAMERAN 02
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                  PAMERAN 02 · 11 JUNI 2026
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#2e1c24', margin: 0 }}>
-                  potongan memori favoritku
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: '#2e1c24', margin: 0 }}>
+                  Urutan 2 · Acara Wisuda
                 </h3>
               </div>
 
@@ -1102,12 +1094,12 @@ export default function ScrapbookBook({
                   background: '#fffdfa',
                   border: '1px solid #ebd9df',
                   borderRadius: '10px',
-                  padding: '14px 12px 12px',
+                  padding: '12px 12px 10px',
                   position: 'relative',
                   boxShadow: '0 4px 14px rgba(0,0,0,0.05)',
-                  marginBottom: '10px',
-                  backgroundImage: 'repeating-linear-gradient(#fffdfa, #fffdfa 24px, #f2e2e7 25px)',
-                  lineHeight: '25px',
+                  marginBottom: '8px',
+                  backgroundImage: 'repeating-linear-gradient(#fffdfa, #fffdfa 22px, #f2e2e7 23px)',
+                  lineHeight: '23px',
                 }}
               >
                 <div
@@ -1116,7 +1108,7 @@ export default function ScrapbookBook({
                     top: '-7px',
                     left: '35%',
                     width: '65px',
-                    height: '16px',
+                    height: '14px',
                     background: 'rgba(167, 196, 178, 0.8)',
                     zIndex: 15,
                     transform: 'rotate(2deg)',
@@ -1130,28 +1122,29 @@ export default function ScrapbookBook({
                     color: '#381e28',
                     margin: 0,
                     paddingTop: '2px',
+                    textAlign: 'center',
                   }}
                 >
-                  Banyak hal yang dulunya terasa biasa saja, sekarang menjadi sesuatu yang selalu ingin kuingat karena ada kamu di dalamnya. Cara kamu tersenyum ketika sedang benar-benar bahagia selalu berhasil menghangatkan hariku 🤍
+                  ini pas kamu dateng ke acara wisuda akuu 🎓🤍
                 </p>
               </div>
 
-              {/* Centerpiece Polaroid: Foto 2 (Pose Andalan Kafe) */}
+              {/* Centerpiece Polaroid: Urutan 2 (gambar 5) */}
               <div
                 className="polaroid-card"
                 onClick={() => handleOpenZoom(desyPhotos[1])}
                 style={{
                   width: '205px',
-                  padding: '8px 8px 14px',
+                  padding: '7px 7px 11px',
                   transform: 'rotate(2deg)',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                 }}
               >
                 <div style={{ position: 'relative' }}>
                   <img
-                    src="/luc 2.jpeg"
-                    alt="Desy 2"
-                    style={{ width: '100%', height: '165px', objectFit: 'cover', borderRadius: '4px' }}
+                    src="./gambar 5.jpeg"
+                    alt="Acara wisuda 11 Juni 2026"
+                    style={{ width: '100%', height: '165px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '4px', display: 'block' }}
                   />
                   <div
                     style={{
@@ -1175,14 +1168,14 @@ export default function ScrapbookBook({
                 <p
                   style={{
                     fontFamily: 'var(--font-handwriting)',
-                    fontSize: '1.02rem',
+                    fontSize: '0.96rem',
                     color: '#704250',
                     textAlign: 'center',
-                    marginTop: '6px',
-                    lineHeight: '1.3',
+                    marginTop: '5px',
+                    lineHeight: '1.25',
                   }}
                 >
-                  "Pose andalan kamu... dan entah kenapa, aku nggak pernah bosan melihatnya." ♡
+                  11 Juni 2026 · Acara Wisuda 🎓
                 </p>
               </div>
 
@@ -1193,7 +1186,7 @@ export default function ScrapbookBook({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   fontWeight: '600',
                   color: '#ff4d6d',
                   cursor: 'pointer',
@@ -1202,8 +1195,8 @@ export default function ScrapbookBook({
                   background: 'rgba(255, 117, 143, 0.1)',
                 }}
               >
-                <span>Buka 5 Potret Kenangan</span>
-                <ChevronRight size={15} />
+                <span>Buka 6 Potret Kenangan</span>
+                <ChevronRight size={14} />
               </div>
             </div>
           )}
@@ -1232,7 +1225,7 @@ export default function ScrapbookBook({
                   PAMERAN 03
                 </p>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#2e1c24', margin: '0 0 2px 0' }}>
-                  5 Potret Kenangan Desy Eirlea Driselle
+                  6 Potret Kenangan Kita (2026)
                 </h3>
                 <p style={{ fontSize: '0.68rem', color: '#8c6571', margin: 0, fontStyle: 'italic' }}>
                   Ketuk foto untuk memperbesar (zoom) 🔍
@@ -1491,8 +1484,9 @@ export default function ScrapbookBook({
                         alt={currentPhoto.title}
                         style={{
                           width: '100%',
-                          height: '170px',
+                          height: '150px',
                           objectFit: 'cover',
+                          objectPosition: 'center 26%',
                           borderRadius: '4px',
                           display: 'block',
                         }}
@@ -1534,24 +1528,24 @@ export default function ScrapbookBook({
                   background: '#fefcf8',
                   border: '1px solid #ebd9df',
                   borderRadius: '10px',
-                  padding: '10px 14px',
+                  padding: '8px 12px',
                   width: '100%',
-                  maxWidth: '280px',
+                  maxWidth: '286px',
                   boxShadow: '0 3px 10px rgba(0,0,0,0.04)',
-                  marginBottom: '8px',
+                  marginBottom: '6px',
                   textAlign: 'center',
                 }}
               >
                 <p
                   style={{
                     fontFamily: 'var(--font-handwriting)',
-                    fontSize: '1.14rem',
+                    fontSize: '0.98rem',
                     color: '#381e28',
-                    lineHeight: '1.35',
+                    lineHeight: '1.28',
                     margin: 0,
                   }}
                 >
-                  "{desyPhotos[activePhotoIdx].caption}"
+                  {desyPhotos[activePhotoIdx].caption}
                 </p>
               </div>
 
@@ -1584,7 +1578,7 @@ export default function ScrapbookBook({
                 </button>
 
                 <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#ff4d6d' }}>
-                  {activePhotoIdx + 1} / 5
+                  {activePhotoIdx + 1} / {desyPhotos.length}
                 </span>
 
                 <button
@@ -1745,11 +1739,11 @@ export default function ScrapbookBook({
 
                   {/* Track Details */}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontSize: '0.8rem', fontWeight: '700', margin: '0 0 2px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      Lagu Spesial Untukmu 🎵
+                    <p style={{ fontSize: '0.78rem', fontWeight: '700', margin: '0 0 2px 0', whiteSpace: 'nowrap' }}>
+                      Lagu Spesial 2027 🎵
                     </p>
-                    <p style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 4px 0' }}>
-                      Our Favorite Song · Special for Desy 🤍
+                    <p style={{ fontSize: '0.66rem', color: 'rgba(255,255,255,0.75)', margin: '0 0 4px 0' }}>
+                      New Year Soundtrack · For Desy 🤍
                     </p>
 
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '2px', height: '12px' }}>
@@ -1813,10 +1807,10 @@ export default function ScrapbookBook({
           )}
 
           {/* ======================================================= */}
-          {/* PAGE 5: PAMERAN 05 — AMPLOP 3D & FOTO 5 (GAUN ANGGUN) */}
+          {/* PAGE 5: PAMERAN 05 — AMPLOP 3D & FOTO 5 (MOMEN BANGGA) */}
           {/* ======================================================= */}
           {currentPage === 5 && (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '4px' }}>
               {/* Badge */}
               <div
                 style={{
@@ -1953,11 +1947,13 @@ export default function ScrapbookBook({
                               background: '#ffffff',
                               border: '1px solid #ffd1dc',
                               borderRadius: '10px',
-                              padding: '2px 8px',
-                              fontSize: '0.64rem',
+                              padding: '3px 9px',
+                              fontSize: '0.63rem',
                               color: '#ff4d6d',
                               fontWeight: '700',
                               cursor: 'pointer',
+                              whiteSpace: 'nowrap',
+                              flexShrink: 0,
                               boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
                             }}
                           >
@@ -1988,14 +1984,14 @@ export default function ScrapbookBook({
                       )}
                     </div>
 
-                    {/* Centered Keepsake Polaroid: Foto 5 (Gaun / Kebaya Anggun) with Washi Tape */}
+                    {/* Centered Keepsake Polaroid: Urutan 6 (gambar 7 — First Date) with Washi Tape */}
                     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
                       <div
-                        key="letter-polaroid-foto-5"
+                        key="letter-polaroid-foto-6"
                         className="polaroid-card"
-                        onClick={() => handleOpenZoom(desyPhotos[4])}
+                        onClick={() => handleOpenZoom(desyPhotos[5])}
                         style={{
-                          width: '145px',
+                          width: '152px',
                           padding: '7px 7px 10px',
                           transform: 'rotate(-1.5deg)',
                           boxShadow: '0 6px 18px rgba(180, 80, 110, 0.16)',
@@ -2012,19 +2008,19 @@ export default function ScrapbookBook({
                             transform: 'translateX(-50%)',
                             width: '56px',
                             height: '14px',
-                            background: 'rgba(255, 182, 193, 0.75)',
+                            background: 'rgba(255, 214, 102, 0.72)',
                             boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
                             zIndex: 5,
                             borderRadius: '1px',
                           }}
                         />
                         <img
-                          src="/luc 5.jpeg"
-                          alt="Desy Gaun Anggun"
-                          style={{ width: '100%', height: '145px', objectFit: 'cover', borderRadius: '4px', display: 'block' }}
+                          src="./gambar 7.jpeg"
+                          alt="First time kita ngedate 14 July 2026"
+                          style={{ width: '100%', height: '145px', objectFit: 'cover', objectPosition: 'center 20%', borderRadius: '4px', display: 'block' }}
                         />
-                        <p style={{ fontFamily: 'var(--font-handwriting)', fontSize: '0.8rem', color: '#704250', textAlign: 'center', margin: '4px 0 0 0', lineHeight: 1.2 }}>
-                          anggunmu bidadari ♡ (zoom 🔍)
+                        <p style={{ fontFamily: 'var(--font-handwriting)', fontSize: '0.82rem', color: '#704250', textAlign: 'center', margin: '4px 0 0 0', lineHeight: 1.2, whiteSpace: 'nowrap' }}>
+                          14 July · first date ♡
                         </p>
                       </div>
                     </div>
@@ -2032,8 +2028,8 @@ export default function ScrapbookBook({
                     {/* Greeting Header */}
                     <div style={{ textAlign: 'left', marginBottom: '8px' }}>
                       <span style={{ fontSize: '1.1rem' }}>💌</span>
-                      <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#c9184a', margin: '2px 0 0 0', fontWeight: '700' }}>
-                        Hai, sayang.
+                      <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#c9184a', margin: '2px 0 0 0', fontWeight: '700' }}>
+                        Untuk Sayangku
                       </h4>
                     </div>
 
@@ -2168,14 +2164,14 @@ export default function ScrapbookBook({
                   background: 'rgba(255, 117, 143, 0.1)',
                 }}
               >
-                <span>Halaman Terakhir: Tiup Lilin 🎂</span>
+                <span>Halaman Terakhir: Petasan 2027 🎆</span>
                 <ChevronRight size={15} />
               </div>
             </div>
           )}
 
           {/* ======================================================= */}
-          {/* PAGE 6: PENUTUP — BUKET APRESIASI & TIUP LILIN */}
+          {/* PAGE 6: PENUTUP — PERAYAAN & PETASAN TAHUN BARU 2027 */}
           {/* ======================================================= */}
           {currentPage === 6 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
@@ -2185,26 +2181,26 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '8px 16px',
                   borderRadius: '18px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double #b45309',
+                  background: 'linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%)',
+                  boxShadow: '0 3px 10px rgba(217, 119, 6, 0.14)',
                   marginBottom: '8px',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
-                  PAMERAN TERAKHIR
+                <p style={{ fontSize: '0.66rem', letterSpacing: '2px', color: '#b45309', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                  🎆 PAMERAN TERAKHIR · 2027
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#2e1c24', margin: 0 }}>
-                  Buket Apresiasi & Tiup Lilin
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#2e1c24', margin: 0 }}>
+                  Apresiasi &amp; Petasan Tahun Baru
                 </h3>
               </div>
 
               {/* Flower Bouquet Image */}
-              <div style={{ position: 'relative', width: '100px', height: '100px', margin: '0 auto 4px' }}>
+              <div style={{ position: 'relative', width: '98px', height: '98px', margin: '0 auto 4px' }}>
                 <img
-                  src="/bucket bunga 2 no bg.png"
+                  src="./bucket bunga 2 no bg.png"
                   alt="Bouquet"
                   style={{
                     width: '100%',
@@ -2220,26 +2216,29 @@ export default function ScrapbookBook({
               <div
                 style={{
                   background: '#fffbfd',
-                  border: '1.5px solid #ffd1dc',
+                  border: '1.5px solid #fde68a',
                   borderRadius: '12px',
                   padding: '10px 12px',
                   width: '100%',
                   maxWidth: '290px',
                   boxShadow: '0 4px 14px rgba(180, 80, 110, 0.08)',
-                  marginBottom: '10px',
+                  marginBottom: '12px',
                 }}
               >
-                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', marginBottom: '2px' }}>
-                  APRESIASI
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b45309', fontWeight: '800', textTransform: 'uppercase', marginBottom: '2px' }}>
+                  HAPPY NEW YEAR 2027
                 </p>
-                <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#2e1c24', margin: '0 0 4px 0', fontStyle: 'italic' }}>
-                  Thank You for Staying untuk Desy...
+                <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', color: '#2e1c24', margin: '0 0 4px 0', fontStyle: 'italic' }}>
+                  Thank You for Staying, Desy...
                 </h4>
                 <p style={{ fontSize: '0.78rem', color: '#8c6571', margin: '0 0 8px 0' }}>
-                  Terima kasih karena tetap ada dan menemani perjalananku.
+                  Terima kasih sudah menemani sepanjang 2026. Semoga 2027 membawa banyak kebahagiaan untuk kita berdua.
                 </p>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', justifyContent: 'center' }}>
+                  <span style={{ fontSize: '0.64rem', background: '#fef3c7', color: '#92400e', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
+                    🎆 New Year · 2027
+                  </span>
                   <span style={{ fontSize: '0.64rem', background: '#ffe4ea', color: '#c9184a', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
                     🌸 Pink rose · Gratitude
                   </span>
@@ -2249,30 +2248,30 @@ export default function ScrapbookBook({
                 </div>
               </div>
 
-              {/* Interactive Birthday Cake Button */}
+              {/* Interactive New Year Fireworks Button */}
               <button
-                onClick={handleOpenCake}
+                onClick={handleOpenFireworks}
                 style={{
                   width: '100%',
-                  maxWidth: '280px',
-                  background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%)',
+                  maxWidth: '286px',
+                  background: 'linear-gradient(135deg, #2b1055 0%, #7d1d4d 50%, #d97706 100%)',
                   color: '#ffffff',
-                  border: '2px solid #ffffff',
+                  border: '2px solid #ffe9a8',
                   borderRadius: '26px',
-                  padding: '10px 18px',
-                  fontSize: '0.92rem',
+                  padding: '11px 18px',
+                  fontSize: '0.9rem',
                   fontWeight: '700',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '6px',
-                  boxShadow: '0 6px 20px rgba(255, 77, 109, 0.4)',
-                  marginBottom: '8px',
+                  gap: '7px',
+                  boxShadow: '0 6px 22px rgba(125, 29, 77, 0.45), 0 0 18px rgba(255, 209, 102, 0.3)',
+                  marginBottom: '10px',
                 }}
               >
-                <Sparkles size={17} />
-                <span>Tiup Lilin & Sampaikan Harapan ✨ 🤍</span>
+                <Sparkles size={17} color="#ffe9a8" />
+                <span>Nyalakan Petasan 2027 🎆</span>
               </button>
 
               {/* Restart Button */}
@@ -2529,179 +2528,213 @@ export default function ScrapbookBook({
       )}
 
       {/* ========================================================= */}
-      {/* BIRTHDAY CAKE & BLOW CANDLE MODAL */}
+      {/* NEW YEAR 2027 INTERACTIVE FIREWORKS CELEBRATION MODAL */}
       {/* ========================================================= */}
-      {showCakeModal && (
+      {showFireworksModal && (
         <div
-          onClick={() => setShowCakeModal(false)}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 999,
-            background: 'rgba(20, 8, 14, 0.85)',
-            backdropFilter: 'blur(8px)',
+            background: 'radial-gradient(ellipse at 50% 35%, #1d1035 0%, #0a0514 60%, #030107 100%)',
             display: 'flex',
+            flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px 16px',
+            justifyContent: 'flex-end',
+            padding: '24px 16px 32px',
+            overflow: 'hidden',
           }}
         >
+          {/* Full-screen interactive fireworks (tap sky to launch petasan!) */}
+          <FireworksCanvas
+            active
+            intensity="finale"
+            interactive
+            soundEnabled={fireworksSound}
+            burstSignal={fireworksBurst}
+            style={{ zIndex: 1 }}
+          />
+
+          {/* Top Bar Controls */}
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#ffffff',
-              borderRadius: '22px',
-              padding: '22px 18px',
-              maxWidth: '330px',
-              width: '100%',
-              textAlign: 'center',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
-              position: 'relative',
-              border: '2px solid #ffd1dc',
+              position: 'absolute',
+              top: '16px',
+              left: '16px',
+              right: '16px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              zIndex: 10,
+              pointerEvents: 'none',
             }}
           >
             <button
-              onClick={() => setShowCakeModal(false)}
+              onClick={() => setFireworksSound((s) => !s)}
               style={{
-                position: 'absolute',
-                top: '10px',
-                right: '10px',
-                background: 'transparent',
-                border: 'none',
-                color: '#9e7b87',
+                pointerEvents: 'auto',
+                background: 'rgba(255, 255, 255, 0.14)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 233, 168, 0.45)',
+                borderRadius: '20px',
+                padding: '6px 12px',
+                color: '#ffe9a8',
+                fontSize: '0.76rem',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                cursor: 'pointer',
+              }}
+            >
+              {fireworksSound ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              <span>{fireworksSound ? 'Suara Petasan On' : 'Suara Off'}</span>
+            </button>
+
+            <button
+              onClick={() => setShowFireworksModal(false)}
+              aria-label="Tutup perayaan petasan"
+              style={{
+                pointerEvents: 'auto',
+                width: '34px',
+                height: '34px',
+                borderRadius: '50%',
+                background: 'rgba(255, 255, 255, 0.16)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.35)',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 cursor: 'pointer',
               }}
             >
               <X size={18} />
             </button>
+          </div>
 
-            <span style={{ fontSize: '0.72rem', letterSpacing: '2px', color: '#ff4d6d', fontWeight: '800' }}>
-              MAKE A WISH
-            </span>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: '#2e1c24', margin: '4px 0 12px 0' }}>
-              Harapan Untuk Desy ✨
+          {/* Center Celebration Title */}
+          <div
+            style={{
+              position: 'absolute',
+              top: '18%',
+              left: '16px',
+              right: '16px',
+              textAlign: 'center',
+              zIndex: 5,
+              pointerEvents: 'none',
+            }}
+          >
+            <p
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '3.5px',
+                color: '#ffe9a8',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+                marginBottom: '6px',
+                textShadow: '0 0 16px rgba(255, 209, 102, 0.65)',
+              }}
+            >
+              HAPPY NEW YEAR
+            </p>
+            <div
+              className="new-year-gold-text"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '4.1rem',
+                fontWeight: '700',
+                lineHeight: 1,
+                letterSpacing: '4px',
+              }}
+            >
+              2027
+            </div>
+            <p
+              style={{
+                fontSize: '0.78rem',
+                color: 'rgba(255, 240, 245, 0.85)',
+                marginTop: '8px',
+                textShadow: '0 2px 10px rgba(0,0,0,0.8)',
+              }}
+            >
+              Ketuk langit di mana saja untuk meluncurkan petasan 🎆
+            </p>
+          </div>
+
+          {/* Bottom Wishes Card */}
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 10,
+              width: '100%',
+              maxWidth: '350px',
+              background: 'rgba(20, 9, 36, 0.72)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              border: '1.5px solid rgba(255, 233, 168, 0.5)',
+              borderRadius: '22px',
+              padding: '18px 16px',
+              textAlign: 'center',
+              boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
+            }}
+          >
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.22rem',
+                color: '#ffe9a8',
+                margin: '0 0 6px 0',
+              }}
+            >
+              Selamat Tahun Baru, Desy! 🥂
             </h3>
+            <p
+              style={{
+                fontFamily: 'var(--font-handwriting)',
+                fontSize: '1.22rem',
+                color: '#fff5f7',
+                lineHeight: '1.45',
+                margin: '0 0 14px 0',
+              }}
+            >
+              Semoga 2027 dipenuhi kesehatan, kebahagiaan, doa-doa yang terkabul, dan makin banyak kenangan manis bareng kita! 💕
+            </p>
 
-            {/* Cake Graphic */}
-            <div style={{ position: 'relative', width: '110px', height: '110px', margin: '0 auto 14px' }}>
-              {!candleBlown ? (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '2px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    width: '14px',
-                    height: '22px',
-                    borderRadius: '50% 50% 20% 20%',
-                    background: 'radial-gradient(ellipse at 50% 80%, #ffffff 0%, #ffd700 40%, #ff4500 80%)',
-                    boxShadow: '0 0 12px #ffd700, 0 0 25px #ff4500',
-                    animation: 'pulseGlow 0.8s infinite alternate',
-                  }}
-                />
-              ) : (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '4px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    fontSize: '1.2rem',
-                    animation: 'fadeSmoke 1.5s forwards',
-                  }}
-                >
-                  💨
-                </div>
-              )}
-
-              <div
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button
+                onClick={handleLaunchMoreFireworks}
                 style={{
-                  position: 'absolute',
-                  top: '24px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '7px',
-                  height: '22px',
-                  background: 'linear-gradient(to right, #ffccd5, #ff4d6d)',
-                  borderRadius: '2px',
-                }}
-              />
-
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '6px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '84px',
-                  height: '52px',
-                  background: 'linear-gradient(180deg, #ffe4ea 0%, #ff85a2 100%)',
-                  borderRadius: '10px 10px 6px 6px',
-                  border: '2px solid #ffffff',
-                  boxShadow: '0 4px 12px rgba(255, 77, 109, 0.3)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '1.3rem',
+                  background: 'linear-gradient(135deg, #ffd166 0%, #f59e0b 100%)',
+                  color: '#2e1024',
+                  border: '1.5px solid #fff8dc',
+                  borderRadius: '24px',
+                  padding: '9px 16px',
+                  fontSize: '0.82rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 16px rgba(245, 158, 11, 0.4)',
                 }}
               >
-                🍰
-              </div>
-            </div>
+                Tembak Petasan Lagi 🎆
+              </button>
 
-            {!candleBlown ? (
-              <>
-                <p style={{ fontFamily: 'var(--font-handwriting)', fontSize: '1.2rem', color: '#4a2c38', marginBottom: '14px' }}>
-                  Pikirkan satu harapan terindahmu sebelum meniup lilinnya ya sayang... 🤍
-                </p>
-                <button
-                  onClick={handleBlowCandle}
-                  style={{
-                    background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '28px',
-                    padding: '11px 24px',
-                    fontSize: '0.92rem',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    boxShadow: '0 6px 18px rgba(255, 77, 109, 0.4)',
-                  }}
-                >
-                  Tiup Lilin 💨 ✨
-                </button>
-              </>
-            ) : (
-              <div style={{ padding: '4px 6px' }}>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-handwriting)',
-                    fontSize: '1.3rem',
-                    color: '#381e28',
-                    lineHeight: '1.6',
-                    margin: '4px 0 18px 0',
-                  }}
-                >
-                  Semoga semua doa dan harapan manismu terkabul, selalu bahagia, sehat, dan terus tersenyum bersama orang-orang tersayang! 💕
-                </p>
-                <button
-                  onClick={() => setShowCakeModal(false)}
-                  style={{
-                    background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '24px',
-                    padding: '9px 24px',
-                    fontSize: '0.86rem',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    boxShadow: '0 4px 14px rgba(255, 77, 109, 0.35)',
-                  }}
-                >
-                  Tutup & Simpan Kenangan 🌸
-                </button>
-              </div>
-            )}
+              <button
+                onClick={() => setShowFireworksModal(false)}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.14)',
+                  color: '#ffffff',
+                  border: '1px solid rgba(255, 255, 255, 0.4)',
+                  borderRadius: '24px',
+                  padding: '9px 16px',
+                  fontSize: '0.82rem',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                }}
+              >
+                Simpan Kenangan 🤍
+              </button>
+            </div>
           </div>
         </div>
       )}

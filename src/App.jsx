@@ -48,9 +48,8 @@ export default function App() {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       >
-        <source src="/special-song.mp3" type="audio/mpeg" />
-        <source src="/WhatsApp Audio 2026-09-05 at 17.10.01.mpeg" type="audio/mpeg" />
-        <source src="/WhatsApp%20Audio%202026-09-05%20at%2017.10.01.mpeg" type="audio/mpeg" />
+        <source src="./special-song.mp3" type="audio/mpeg" />
+        <source src="./WhatsApp Audio 2026-09-05 at 17.10.01.mpeg" type="audio/mpeg" />
       </audio>
 
       {/* 1. Passcode Screen (PIN: 111225) */}
@@ -63,7 +62,7 @@ export default function App() {
         <FaceIdScreen onComplete={() => setCurrentStep('galaxy')} />
       )}
 
-      {/* 3. Black Starry Cosmos Screen with Pulsing Heart & Music */}
+      {/* 3. Midnight New Year 2027 Cosmos Screen with Fireworks & Music */}
       {currentStep === 'galaxy' && (
         <HeartGalaxyScreen
           onPlayMusic={handleStartMusic}
@@ -71,7 +70,7 @@ export default function App() {
         />
       )}
 
-      {/* 4. 3D Animated Flipping Scrapbook Book */}
+      {/* 4. 3D Animated Flipping New Year 2027 Scrapbook Book */}
       {currentStep === 'book' && (
         <ScrapbookBook
           isPlaying={isPlaying}
