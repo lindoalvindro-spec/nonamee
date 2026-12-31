@@ -221,12 +221,13 @@ export default function FaceIdScreen({ onComplete }) {
           }}
         >
           <img
-            src="./gambar 1.jpeg"
+            src="./gambar 8.jpeg"
             alt="Alfin Face ID"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              objectPosition: 'center 35%',
               filter: scanState === 'verified' ? 'none' : 'contrast(1.05)',
             }}
           />
