@@ -27,7 +27,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
         duration: 1.6 + ((i * 13) % 10) * 0.28,
         delay: ((i * 7) % 10) * 0.25,
         opacity: 0.35 + ((i * 11) % 10) * 0.06,
-        color: i % 3 === 0 ? '#ffd166' : i % 3 === 1 ? '#ffffff' : '#ffccd5',
+        color: i % 3 === 0 ? '#e5e5e5' : i % 3 === 1 ? '#ffffff' : '#a3a3a3',
       })),
     []
   );
@@ -152,7 +152,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
       particleCount: hasTapped ? 32 : 55,
       spread: 85,
       origin: { y: 0.48 },
-      colors: ['#ffd166', '#ff758f', '#ffffff', '#ffccd5', '#ff4d6d'],
+      colors: ['#ffffff', '#d4d4d4', '#a3a3a3', '#fde68a', '#737373'],
     });
 
     if (!hasTapped) {
@@ -193,7 +193,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
         position: 'absolute',
         inset: 0,
         zIndex: 100,
-        background: 'radial-gradient(ellipse at 50% 45%, #0c0812 0%, #050308 55%, #020104 100%)',
+        background: 'radial-gradient(ellipse at 50% 45%, #0c0c0c 0%, #050505 55%, #000000 100%)',
         color: '#ffffff',
         display: 'flex',
         flexDirection: 'column',
@@ -242,12 +242,12 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           style={{
             fontSize: '0.72rem',
             letterSpacing: '3px',
-            color: '#ffe9a8',
+            color: '#e5e5e5',
             textTransform: 'uppercase',
             marginBottom: '6px',
             fontFamily: 'var(--font-body)',
             fontWeight: '700',
-            textShadow: '0 0 12px rgba(255, 209, 102, 0.5)',
+            textShadow: '0 0 12px rgba(255, 255, 255, 0.35)',
           }}
         >
           🎆 SELAMAT TAHUN BARU 2027 🎆
@@ -260,7 +260,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             fontWeight: '700',
             color: '#ffffff',
             letterSpacing: '0.4px',
-            textShadow: '0 0 20px rgba(255, 117, 143, 0.7), 0 0 35px rgba(255, 209, 102, 0.35)',
+            textShadow: '0 0 20px rgba(255, 255, 255, 0.45)',
             marginBottom: '4px',
             lineHeight: '1.2',
           }}
@@ -272,9 +272,9 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           style={{
             fontFamily: 'var(--font-handwriting)',
             fontSize: '1.3rem',
-            color: '#ff9ebb',
+            color: '#d4d4d4',
             letterSpacing: '0.4px',
-            textShadow: '0 0 10px rgba(255, 133, 162, 0.6)',
+            textShadow: '0 0 10px rgba(255, 255, 255, 0.35)',
           }}
         >
           Mari sambut 2027 bersama 🥂🤍
@@ -310,8 +310,8 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
         >
           <defs>
             <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ff4d6d" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="#ff758f" stopOpacity="0.15" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#a3a3a3" stopOpacity="0.08" />
               <stop offset="100%" stopColor="#000000" stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -326,9 +326,9 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
               cx={p.cx}
               cy={p.cy}
               r={p.r}
-              fill={p.id % 2 === 0 ? '#ffffff' : '#ffd1dc'}
+              fill={p.id % 2 === 0 ? '#ffffff' : '#a3a3a3'}
               opacity={p.opacity}
-              filter="drop-shadow(0 0 3px #ff758f)"
+              filter="drop-shadow(0 0 3px #ffffff)"
             />
           ))}
         </svg>
@@ -341,7 +341,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             width: '110px',
             height: '110px',
             borderRadius: '50%',
-            border: '2px solid rgba(255, 117, 143, 0.75)',
+            border: '2px solid rgba(255, 255, 255, 0.5)',
             pointerEvents: 'none',
             zIndex: 3,
           }}
@@ -353,7 +353,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             width: '110px',
             height: '110px',
             borderRadius: '50%',
-            border: '1.5px solid rgba(255, 182, 193, 0.5)',
+            border: '1.5px solid rgba(212, 212, 212, 0.35)',
             pointerEvents: 'none',
             zIndex: 3,
           }}
@@ -367,14 +367,14 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             width: '160px',
             height: '160px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255, 77, 109, 0.7) 0%, rgba(255, 143, 163, 0.35) 45%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(163, 163, 163, 0.1) 45%, transparent 70%)',
             filter: 'blur(30px)',
             pointerEvents: 'none',
             zIndex: 4,
           }}
         />
 
-        {/* 1. Upper-Left Floating Glowing Heart (Like Reference Video) */}
+        {/* 1. Upper-Left Floating Glowing Heart */}
         <div
           className="celestial-star"
           style={{
@@ -383,14 +383,14 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             left: '38px',
             zIndex: 8,
             fontSize: '1.3rem',
-            filter: 'drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 18px #ff758f)',
+            filter: 'drop-shadow(0 0 10px #ffffff)',
             pointerEvents: 'none',
           }}
         >
           🤍
         </div>
 
-        {/* 2. Lower-Left Big 6-Pointed Twinkling Star (Like Reference Video) */}
+        {/* 2. Lower-Left Big Star */}
         <div
           className="celestial-star"
           style={{
@@ -398,7 +398,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             bottom: '48px',
             left: '60px',
             zIndex: 8,
-            filter: 'drop-shadow(0 0 14px #ffffff) drop-shadow(0 0 24px #ff758f)',
+            filter: 'drop-shadow(0 0 12px #ffffff)',
             pointerEvents: 'none',
           }}
         >
@@ -407,7 +407,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           </svg>
         </div>
 
-        {/* 3. Lower-Right Big 6-Pointed Twinkling Star (Like Reference Video) */}
+        {/* 3. Lower-Right Big Star */}
         <div
           className="celestial-star"
           style={{
@@ -415,7 +415,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             bottom: '40px',
             right: '55px',
             zIndex: 8,
-            filter: 'drop-shadow(0 0 14px #ffffff) drop-shadow(0 0 24px #ff758f)',
+            filter: 'drop-shadow(0 0 12px #ffffff)',
             pointerEvents: 'none',
           }}
         >
@@ -432,7 +432,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             top: '48px',
             right: '65px',
             zIndex: 8,
-            filter: 'drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 18px #ff758f)',
+            filter: 'drop-shadow(0 0 10px #ffffff)',
             pointerEvents: 'none',
           }}
         >
@@ -450,15 +450,14 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             right: '18px',
             zIndex: 8,
             fontSize: '1.1rem',
-            filter: 'drop-shadow(0 0 10px #ffccd5)',
+            filter: 'drop-shadow(0 0 10px #e5e5e5)',
             pointerEvents: 'none',
           }}
         >
           🤍
         </div>
 
-        {/* ORBITING ROMANTIC NEW YEAR PHRASES (No overlap on mobile) */}
-        {/* Quote 1: Top Right */}
+        {/* ORBITING ROMANTIC NEW YEAR PHRASES */}
         <div
           className="orbit-quote"
           style={{
@@ -467,8 +466,8 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             right: '8px',
             fontFamily: 'var(--font-handwriting)',
             fontSize: '0.96rem',
-            color: '#fff5f7',
-            textShadow: '0 0 12px rgba(255, 209, 102, 0.8), 0 2px 4px rgba(0,0,0,0.9)',
+            color: '#f5f5f5',
+            textShadow: '0 0 12px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
@@ -477,7 +476,6 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           ✦ Tahun baru, masih dengan kamu
         </div>
 
-        {/* Quote 2: Mid-Left */}
         <div
           className="orbit-quote"
           style={{
@@ -486,8 +484,8 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             left: '4px',
             fontFamily: 'var(--font-handwriting)',
             fontSize: '0.96rem',
-            color: '#ffe9a8',
-            textShadow: '0 0 12px rgba(255, 117, 143, 0.85), 0 2px 4px rgba(0,0,0,0.9)',
+            color: '#d4d4d4',
+            textShadow: '0 0 12px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
@@ -496,7 +494,6 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           ✦ Kamu tetap favoritku di 2027
         </div>
 
-        {/* Quote 3: Bottom-Left */}
         <div
           className="orbit-quote"
           style={{
@@ -505,8 +502,8 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             left: '4px',
             fontFamily: 'var(--font-handwriting)',
             fontSize: '0.94rem',
-            color: '#fff5f7',
-            textShadow: '0 0 12px rgba(255, 117, 143, 0.9), 0 2px 4px rgba(0,0,0,0.9)',
+            color: '#f5f5f5',
+            textShadow: '0 0 12px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
@@ -515,7 +512,6 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
           ✦ Diantara jutaan, aku memilihmu
         </div>
 
-        {/* Quote 4: Bottom-Right */}
         <div
           className="orbit-quote"
           style={{
@@ -524,8 +520,8 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             right: '6px',
             fontFamily: 'var(--font-handwriting)',
             fontSize: '0.94rem',
-            color: '#ffe9a8',
-            textShadow: '0 0 12px rgba(255, 209, 102, 0.8), 0 2px 4px rgba(0,0,0,0.9)',
+            color: '#d4d4d4',
+            textShadow: '0 0 12px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0,0,0,0.9)',
             pointerEvents: 'none',
             zIndex: 9,
             whiteSpace: 'nowrap',
@@ -544,20 +540,19 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            filter: 'drop-shadow(0 0 20px #ffffff) drop-shadow(0 0 45px #ff4d6d)',
+            filter: 'drop-shadow(0 0 20px rgba(255,255,255,0.65)) drop-shadow(0 0 42px rgba(212,212,212,0.3))',
             cursor: 'pointer',
             pointerEvents: 'auto',
           }}
         >
           <svg viewBox="0 0 200 200" width="130" height="130">
             <defs>
-              {/* Vibrant Radiant Core Gradient (Hot White Core to Soft Blush) */}
               <radialGradient id="centerGlowHeart" cx="45%" cy="38%" r="62%">
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="30%" stopColor="#ffe4ea" />
-                <stop offset="65%" stopColor="#ff758f" />
-                <stop offset="88%" stopColor="#ff4d6d" />
-                <stop offset="100%" stopColor="#c9184a" />
+                <stop offset="35%" stopColor="#e5e5e5" />
+                <stop offset="70%" stopColor="#a3a3a3" />
+                <stop offset="92%" stopColor="#404040" />
+                <stop offset="100%" stopColor="#171717" />
               </radialGradient>
             </defs>
 
@@ -582,7 +577,7 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
               style={{
                 fontFamily: 'var(--font-handwriting)',
                 fontSize: '1.35rem',
-                color: '#ffe9a8',
+                color: '#e5e5e5',
                 letterSpacing: '0.6px',
                 animation: 'pulseGlow 1.5s infinite alternate',
                 display: 'inline-flex',
@@ -603,13 +598,13 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '5px 14px',
-                background: 'rgba(255, 209, 102, 0.14)',
-                border: '1px solid rgba(255, 209, 102, 0.45)',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
                 borderRadius: '20px',
-                color: '#ffe9a8',
+                color: '#f5f5f5',
                 fontSize: '0.78rem',
                 marginBottom: '12px',
-                boxShadow: '0 0 15px rgba(255, 209, 102, 0.25)',
+                boxShadow: '0 0 15px rgba(255, 255, 255, 0.12)',
                 whiteSpace: 'nowrap',
               }}
             >
@@ -622,9 +617,9 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
               onClick={handleEnterScrapbook}
               style={{
                 width: '100%',
-                background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%)',
+                background: 'linear-gradient(135deg, #262626 0%, #0d0d0d 100%)',
                 color: '#ffffff',
-                border: '1.5px solid rgba(255, 233, 168, 0.85)',
+                border: '1.5px solid rgba(255, 255, 255, 0.72)',
                 padding: '13px 20px',
                 borderRadius: '30px',
                 fontSize: '0.94rem',
@@ -636,16 +631,16 @@ export default function HeartGalaxyScreen({ onContinue, onPlayMusic }) {
                 justifyContent: 'center',
                 gap: '8px',
                 whiteSpace: 'nowrap',
-                boxShadow: '0 8px 30px rgba(255, 77, 109, 0.55), 0 0 22px rgba(255, 209, 102, 0.3)',
+                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.16)',
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'scale(1.04)';
-                e.currentTarget.style.boxShadow = '0 10px 35px rgba(255, 77, 109, 0.75), 0 0 32px rgba(255, 209, 102, 0.5)';
+                e.currentTarget.style.boxShadow = '0 10px 35px rgba(0, 0, 0, 0.85), 0 0 26px rgba(255, 255, 255, 0.3)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'scale(1)';
-                e.currentTarget.style.boxShadow = '0 8px 30px rgba(255, 77, 109, 0.55), 0 0 22px rgba(255, 209, 102, 0.3)';
+                e.currentTarget.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.16)';
               }}
             >
               <span>Buka Scrapbook Tahun Baru 📖</span>

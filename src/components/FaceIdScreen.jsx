@@ -64,8 +64,8 @@ export default function FaceIdScreen({ onComplete }) {
 
       // Photo and box success glow
       gsap.to(scanBoxRef.current, {
-        borderColor: '#10b981',
-        boxShadow: '0 0 35px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.2)',
+        borderColor: '#ffffff',
+        boxShadow: '0 0 32px rgba(255, 255, 255, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.12)',
         duration: 0.4,
       });
 
@@ -96,7 +96,7 @@ export default function FaceIdScreen({ onComplete }) {
         position: 'absolute',
         inset: 0,
         zIndex: 100,
-        background: 'radial-gradient(circle at 50% 35%, #ffffff 0%, #fff0f5 55%, #fce7f3 100%)',
+        background: 'radial-gradient(circle at 50% 35%, #141414 0%, #060606 55%, #000000 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -114,15 +114,15 @@ export default function FaceIdScreen({ onComplete }) {
           alignItems: 'center',
           gap: '8px',
           padding: '6px 18px',
-          background: 'rgba(255, 255, 255, 0.85)',
-          border: '1px solid rgba(255, 182, 193, 0.6)',
+          background: '#161616',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
           borderRadius: '20px',
-          boxShadow: '0 4px 15px rgba(255, 143, 163, 0.2)',
+          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.6)',
           marginBottom: '28px',
         }}
       >
-        <Scan size={16} color="#ff758f" />
-        <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#33222a', letterSpacing: '0.5px' }}>
+        <Scan size={16} color="#e5e5e5" />
+        <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#f5f5f5', letterSpacing: '0.5px' }}>
           New Year 2027 Access
         </span>
       </div>
@@ -135,12 +135,12 @@ export default function FaceIdScreen({ onComplete }) {
           width: '200px',
           height: '200px',
           borderRadius: '40px',
-          background: 'rgba(255, 255, 255, 0.8)',
+          background: 'rgba(18, 18, 18, 0.9)',
           backdropFilter: 'blur(10px)',
-          border: scanState === 'verified' ? '2px solid #10b981' : '2px solid rgba(255, 117, 143, 0.6)',
+          border: scanState === 'verified' ? '2px solid #ffffff' : '2px solid rgba(255, 255, 255, 0.35)',
           boxShadow: scanState === 'verified'
-            ? '0 15px 40px rgba(16, 185, 129, 0.35)'
-            : '0 15px 40px rgba(255, 143, 163, 0.25)',
+            ? '0 15px 40px rgba(255, 255, 255, 0.2)'
+            : '0 15px 40px rgba(0, 0, 0, 0.75)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -158,8 +158,8 @@ export default function FaceIdScreen({ onComplete }) {
             left: '12px',
             width: '22px',
             height: '22px',
-            borderTop: '3px solid #ff4d6d',
-            borderLeft: '3px solid #ff4d6d',
+            borderTop: '3px solid #f5f5f5',
+            borderLeft: '3px solid #f5f5f5',
             borderTopLeftRadius: '12px',
             pointerEvents: 'none',
           }}
@@ -172,8 +172,8 @@ export default function FaceIdScreen({ onComplete }) {
             right: '12px',
             width: '22px',
             height: '22px',
-            borderTop: '3px solid #ff4d6d',
-            borderRight: '3px solid #ff4d6d',
+            borderTop: '3px solid #f5f5f5',
+            borderRight: '3px solid #f5f5f5',
             borderTopRightRadius: '12px',
             pointerEvents: 'none',
           }}
@@ -186,8 +186,8 @@ export default function FaceIdScreen({ onComplete }) {
             left: '12px',
             width: '22px',
             height: '22px',
-            borderBottom: '3px solid #ff4d6d',
-            borderLeft: '3px solid #ff4d6d',
+            borderBottom: '3px solid #f5f5f5',
+            borderLeft: '3px solid #f5f5f5',
             borderBottomLeftRadius: '12px',
             pointerEvents: 'none',
           }}
@@ -200,8 +200,8 @@ export default function FaceIdScreen({ onComplete }) {
             right: '12px',
             width: '22px',
             height: '22px',
-            borderBottom: '3px solid #ff4d6d',
-            borderRight: '3px solid #ff4d6d',
+            borderBottom: '3px solid #f5f5f5',
+            borderRight: '3px solid #f5f5f5',
             borderBottomRightRadius: '12px',
             pointerEvents: 'none',
           }}
@@ -216,8 +216,8 @@ export default function FaceIdScreen({ onComplete }) {
             height: '135px',
             borderRadius: '50%',
             overflow: 'hidden',
-            border: '2px solid rgba(255, 182, 193, 0.8)',
-            boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
+            border: '2px solid rgba(255, 255, 255, 0.45)',
+            boxShadow: '0 6px 18px rgba(0,0,0,0.55)',
           }}
         >
           <img
@@ -237,7 +237,7 @@ export default function FaceIdScreen({ onComplete }) {
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'radial-gradient(circle, transparent 40%, rgba(255, 77, 109, 0.25) 100%)',
+                background: 'radial-gradient(circle, transparent 40%, rgba(255, 255, 255, 0.16) 100%)',
                 mixBlendMode: 'overlay',
               }}
             />
@@ -253,8 +253,8 @@ export default function FaceIdScreen({ onComplete }) {
               left: '15px',
               right: '15px',
               height: '2.5px',
-              background: 'linear-gradient(90deg, transparent, #ff4d6d, #ff758f, #ff4d6d, transparent)',
-              boxShadow: '0 0 12px #ff4d6d, 0 0 20px rgba(255, 77, 109, 0.8)',
+              background: 'linear-gradient(90deg, transparent, #d4d4d4, #ffffff, #d4d4d4, transparent)',
+              boxShadow: '0 0 12px #ffffff, 0 0 20px rgba(255, 255, 255, 0.6)',
               borderRadius: '2px',
               pointerEvents: 'none',
               zIndex: 10,
@@ -269,7 +269,7 @@ export default function FaceIdScreen({ onComplete }) {
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'rgba(255, 255, 255, 0.75)',
+              background: 'rgba(0, 0, 0, 0.62)',
               backdropFilter: 'blur(4px)',
               display: 'flex',
               alignItems: 'center',
@@ -282,14 +282,15 @@ export default function FaceIdScreen({ onComplete }) {
                 width: '64px',
                 height: '64px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, #2e2e2e 0%, #0d0d0d 100%)',
+                border: '2px solid #ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 8px 24px rgba(16, 185, 129, 0.45)',
+                boxShadow: '0 8px 24px rgba(255, 255, 255, 0.25)',
               }}
             >
-              <Check size={36} color="#ffffff" strokeWidth={3} />
+              <Check size={34} color="#ffffff" strokeWidth={3} />
             </div>
           </div>
         )}
@@ -302,7 +303,7 @@ export default function FaceIdScreen({ onComplete }) {
             fontSize: '1.25rem',
             fontWeight: '700',
             fontFamily: 'var(--font-display)',
-            color: scanState === 'verified' ? '#059669' : '#33222a',
+            color: '#f5f5f5',
             marginBottom: '6px',
             transition: 'color 0.3s ease',
           }}
@@ -312,7 +313,7 @@ export default function FaceIdScreen({ onComplete }) {
         <p
           style={{
             fontSize: '0.85rem',
-            color: '#806b74',
+            color: '#a3a3a3',
             fontFamily: 'var(--font-body)',
           }}
         >

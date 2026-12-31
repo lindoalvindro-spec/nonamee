@@ -178,8 +178,8 @@ export default function ScrapbookBook({
       caption: 'kamu inget gaa kalau ini tuh first time kita boncengan pas mau acara kumpul di masjid? wkwk lucu aku paling inget kita muter muter karena ngira belum mulai, terus juga pas disana kamu bolak balik ambilin aku makanan minuman bahkan kamu lindungin aku. makasih ya',
       date: '22 May 2026',
       stamp: '22 MAY 26',
-      pinColor: '#ff758f',
-      accentColor: '#ffe4ea',
+      pinColor: '#a3a3a3',
+      accentColor: '#1a1a1a',
       rotation: -2,
     },
     {
@@ -190,8 +190,8 @@ export default function ScrapbookBook({
       caption: 'ini pas kamu dateng ke acara wisuda akuu',
       date: '11 Juni 2026',
       stamp: '11 JUN 26 🎓',
-      pinColor: '#d97706',
-      accentColor: '#fef3c7',
+      pinColor: '#d4d4d4',
+      accentColor: '#1a1a1a',
       rotation: 1.8,
     },
     {
@@ -202,8 +202,8 @@ export default function ScrapbookBook({
       caption: 'ini aku ga nyangka kamu bakal bawain aku bunga beneran, first fresh flower aku dari kamu. makasih yaa',
       date: '12 Juni 2026',
       stamp: 'FLOWER 🌸',
-      pinColor: '#0ea5e9',
-      accentColor: '#e0f2fe',
+      pinColor: '#737373',
+      accentColor: '#1a1a1a',
       rotation: -1.6,
     },
     {
@@ -214,8 +214,8 @@ export default function ScrapbookBook({
       caption: 'ini sehari setelah kamu nembak aku alias day 1 kita pacaran. aku bilang aku suka keramm pas haid terus kamu bawain aku hand warmer, makasi yaa. terus ini aku tiba tiba aja ngabarin aku mau ke bandung wkww',
       date: '24 Juni 2026',
       stamp: 'DAY 1 ♡',
-      pinColor: '#10b981',
-      accentColor: '#dcfce7',
+      pinColor: '#a3a3a3',
+      accentColor: '#1a1a1a',
       rotation: 2,
     },
     {
@@ -226,8 +226,8 @@ export default function ScrapbookBook({
       caption: 'ini pas aku pulang dari bandung eh tiba tiba kamu bilang mau ngasi aku surprise dan ternyata kamu ngasi aku bunga lagi. lucuu',
       date: '28 Juni 2026',
       stamp: 'SURPRISE ✨',
-      pinColor: '#f59e0b',
-      accentColor: '#fef3c7',
+      pinColor: '#d4d4d4',
+      accentColor: '#1a1a1a',
       rotation: -1.8,
     },
     {
@@ -238,8 +238,8 @@ export default function ScrapbookBook({
       caption: 'ini first time kita ngedate',
       date: '14 July 2026',
       stamp: 'FIRST DATE',
-      pinColor: '#ec4899',
-      accentColor: '#fce7f3',
+      pinColor: '#8c8c8c',
+      accentColor: '#1a1a1a',
       rotation: 1.5,
     },
   ];
@@ -267,7 +267,7 @@ export default function ScrapbookBook({
             rotateY: direction === 'next' ? 85 : -85,
             scale: 0.96,
             opacity: 0.8,
-            boxShadow: '0 25px 50px rgba(180, 80, 110, 0.35)',
+            boxShadow: '0 25px 50px rgba(0, 0, 0, 0.75)',
           },
           {
             rotateY: 0,
@@ -275,7 +275,7 @@ export default function ScrapbookBook({
             opacity: 1,
             duration: 0.4,
             ease: 'back.out(1.25)',
-            boxShadow: '0 10px 30px rgba(255, 117, 143, 0.18)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.6)',
             onComplete: () => {
               setIsFlipping(false);
             },
@@ -413,7 +413,7 @@ export default function ScrapbookBook({
       particleCount: 85,
       spread: 75,
       origin: { y: 0.6 },
-      colors: ['#ff758f', '#ffccd5', '#ffffff', '#ffd700', '#ff4d6d'],
+      colors: ['#ffffff', '#d4d4d4', '#a3a3a3', '#fde68a', '#525252'],
     });
 
     const tl = gsap.timeline({
@@ -515,7 +515,7 @@ export default function ScrapbookBook({
       particleCount: 110,
       spread: 95,
       origin: { y: 0.52 },
-      colors: ['#ffd166', '#ff758f', '#ffffff', '#ffe9a8', '#c7d2fe'],
+      colors: ['#ffffff', '#e5e5e5', '#a3a3a3', '#fde68a', '#737373'],
     });
   };
 
@@ -525,7 +525,7 @@ export default function ScrapbookBook({
       particleCount: 95,
       spread: 105,
       origin: { y: 0.45 },
-      colors: ['#ffd166', '#ff4d6d', '#ffffff', '#f9a8d4', '#7dd3fc'],
+      colors: ['#ffffff', '#e5e5e5', '#a3a3a3', '#fde68a', '#737373'],
     });
   };
 
@@ -537,7 +537,7 @@ export default function ScrapbookBook({
         height: '100%',
         maxHeight: '100%',
         position: 'relative',
-        background: 'radial-gradient(ellipse at 50% 30%, #fff7f9 0%, #fae6ec 55%, #f4d0dc 100%)',
+        background: 'radial-gradient(ellipse at 50% 30%, #141414 0%, #070707 55%, #000000 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -567,18 +567,18 @@ export default function ScrapbookBook({
         <button
           onClick={onGoToGalaxy}
           style={{
-            background: 'rgba(255, 255, 255, 0.9)',
-            border: '1.5px solid #ffccd5',
+            background: 'rgba(22, 22, 22, 0.92)',
+            border: '1.5px solid rgba(255,255,255,0.2)',
             borderRadius: '20px',
             padding: '5px 12px',
             fontSize: '0.78rem',
             fontWeight: '600',
-            color: '#b05d6f',
+            color: '#d4d4d4',
             display: 'flex',
             alignItems: 'center',
             gap: '5px',
             cursor: 'pointer',
-            boxShadow: '0 2px 8px rgba(255, 117, 143, 0.15)',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.5)',
           }}
         >
           <span>🌌</span>
@@ -588,20 +588,20 @@ export default function ScrapbookBook({
         {/* Page Counter Badge */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.92)',
-            border: '1.5px solid #ffccd5',
+            background: 'rgba(22, 22, 22, 0.94)',
+            border: '1.5px solid rgba(255,255,255,0.2)',
             borderRadius: '16px',
             padding: '5px 12px',
             fontSize: '0.78rem',
             fontWeight: '700',
-            color: '#ff4d6d',
+            color: '#f5f5f5',
             display: 'flex',
             alignItems: 'center',
             gap: '5px',
-            boxShadow: '0 2px 8px rgba(255, 117, 143, 0.15)',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.5)',
           }}
         >
-          <BookOpen size={14} color="#ff4d6d" />
+          <BookOpen size={14} color="#f5f5f5" />
           <span>{pageNames[currentPage].label} ({currentPage + 1}/{totalPages})</span>
         </div>
 
@@ -613,15 +613,15 @@ export default function ScrapbookBook({
             height: '34px',
             borderRadius: '50%',
             background: isPlaying
-              ? 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)'
-              : 'rgba(255, 255, 255, 0.9)',
-            border: '1.5px solid #ffccd5',
-            color: isPlaying ? '#ffffff' : '#b05d6f',
+              ? 'linear-gradient(135deg, #2e2e2e 0%, #171717 100%)'
+              : 'rgba(22, 22, 22, 0.92)',
+            border: '1.5px solid rgba(255,255,255,0.2)',
+            color: isPlaying ? '#ffffff' : '#a3a3a3',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            boxShadow: '0 2px 8px rgba(255, 117, 143, 0.2)',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.6)',
           }}
         >
           {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
@@ -684,9 +684,9 @@ export default function ScrapbookBook({
             bottom: '4px',
             left: '20px',
             right: '4px',
-            background: '#f7d6e0',
+            background: '#141414',
             borderRadius: '16px',
-            boxShadow: '0 15px 35px rgba(180, 70, 95, 0.2)',
+            boxShadow: '0 15px 35px rgba(0, 0, 0, 0.65)',
             transform: 'rotate(0.8deg)',
             zIndex: 2,
           }}
@@ -698,9 +698,9 @@ export default function ScrapbookBook({
             bottom: '2px',
             left: '16px',
             right: '6px',
-            background: '#fff0f3',
+            background: '#222222',
             borderRadius: '16px',
-            boxShadow: '0 10px 25px rgba(180, 70, 95, 0.15)',
+            boxShadow: '0 10px 25px rgba(0, 0, 0, 0.55)',
             transform: 'rotate(-0.5deg)',
             zIndex: 3,
           }}
@@ -717,12 +717,12 @@ export default function ScrapbookBook({
             maxHeight: '100%',
             marginLeft: '12px',
             background: currentPage === 0
-              ? 'linear-gradient(155deg, #1b1035 0%, #3b1347 52%, #7d1d4d 100%)'
-              : '#fffefc',
-            color: currentPage === 0 ? '#ffffff' : '#2e1c24',
+              ? 'linear-gradient(155deg, #0a0a0a 0%, #141414 55%, #050505 100%)'
+              : '#0e0e0e',
+            color: '#f5f5f5',
             borderRadius: '14px',
-            boxShadow: '0 10px 30px rgba(255, 117, 143, 0.2), inset 12px 0 16px rgba(0,0,0,0.03)',
-            border: currentPage === 0 ? '3px double #ffe9a8' : '1px solid #f3d7e0',
+            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.75), inset 12px 0 16px rgba(0,0,0,0.2)',
+            border: currentPage === 0 ? '3px double rgba(255,255,255,0.45)' : '1px solid rgba(255,255,255,0.14)',
             position: 'relative',
             zIndex: 10,
             overflowY: 'auto',
@@ -734,7 +734,7 @@ export default function ScrapbookBook({
             boxSizing: 'border-box',
             transformStyle: 'preserve-3d',
             scrollbarWidth: 'thin',
-            scrollbarColor: '#ffccd5 transparent',
+            scrollbarColor: 'rgba(255,255,255,0.25) transparent',
           }}
         >
           {/* Dynamic Shadow Overlay during 3D flip */}
@@ -784,14 +784,14 @@ export default function ScrapbookBook({
                   width: '50px',
                   height: '50px',
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, #fff3c4 0%, #f59e0b 65%, #92400e 100%)',
-                  boxShadow: '0 4px 16px rgba(255, 209, 102, 0.5), inset 0 2px 4px #ffffff',
+                  background: 'radial-gradient(circle, #2e2e2e 0%, #171717 65%, #0a0a0a 100%)',
+                  boxShadow: '0 4px 16px rgba(255, 255, 255, 0.25), inset 0 2px 4px rgba(255,255,255,0.35)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '1.5rem',
                   marginBottom: '12px',
-                  border: '2px solid #fff8dc',
+                  border: '2px solid rgba(255,255,255,0.6)',
                   position: 'relative',
                   zIndex: 2,
                 }}
@@ -801,10 +801,10 @@ export default function ScrapbookBook({
 
               <div
                 style={{
-                  border: '2px double rgba(255, 233, 168, 0.85)',
+                  border: '2px double rgba(255, 255, 255, 0.45)',
                   borderRadius: '14px',
                   padding: '18px 12px',
-                  background: 'rgba(20, 8, 34, 0.52)',
+                  background: 'rgba(12, 12, 12, 0.68)',
                   backdropFilter: 'blur(4px)',
                   boxShadow: '0 8px 26px rgba(0, 0, 0, 0.3)',
                   width: '100%',
@@ -820,7 +820,7 @@ export default function ScrapbookBook({
                     fontSize: '0.68rem',
                     letterSpacing: '2.5px',
                     textTransform: 'uppercase',
-                    color: '#ffe9a8',
+                    color: '#e5e5e5',
                     fontWeight: '700',
                     marginBottom: '6px',
                   }}
@@ -845,7 +845,7 @@ export default function ScrapbookBook({
                   style={{
                     height: '2px',
                     width: '54px',
-                    background: 'linear-gradient(90deg, transparent, #ffe9a8, transparent)',
+                    background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent)',
                     margin: '6px auto 8px',
                     borderRadius: '2px',
                   }}
@@ -855,7 +855,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '1.3rem',
-                    color: '#fff0f3',
+                    color: '#f5f5f5',
                     marginBottom: '4px',
                   }}
                 >
@@ -866,7 +866,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: '0.73rem',
-                    color: '#fde68a',
+                    color: '#d4d4d4',
                     fontStyle: 'italic',
                   }}
                 >
@@ -877,9 +877,9 @@ export default function ScrapbookBook({
               <button
                 onClick={handleNextPage}
                 style={{
-                  background: 'linear-gradient(135deg, #fff8dc 0%, #ffe9a8 100%)',
-                  color: '#4c1d3d',
-                  border: '2px solid #ffffff',
+                  background: 'linear-gradient(135deg, #f5f5f5 0%, #d4d4d4 100%)',
+                  color: '#111111',
+                  border: '2px solid rgba(255,255,255,0.65)',
                   borderRadius: '28px',
                   padding: '10px 22px',
                   fontSize: '0.88rem',
@@ -888,13 +888,13 @@ export default function ScrapbookBook({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '7px',
-                  boxShadow: '0 6px 22px rgba(255, 209, 102, 0.35)',
+                  boxShadow: '0 6px 22px rgba(255, 255, 255, 0.18)',
                   position: 'relative',
                   zIndex: 2,
                 }}
               >
                 <span>Buka Halaman Pertama 📖</span>
-                <Sparkles size={15} color="#b45309" />
+                <Sparkles size={15} color="#111111" />
               </button>
             </div>
           )}
@@ -910,22 +910,22 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '6px 14px',
                   borderRadius: '16px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: '#161616',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '8px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   PAMERAN 01 · 22 MAY 2026
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#2e1c24', margin: '0 0 2px 0', lineHeight: 1.2 }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#f5f5f5', margin: '0 0 2px 0', lineHeight: 1.2 }}>
                   First time kita boncengan
                 </h3>
-                <p style={{ fontSize: '0.66rem', color: '#8c6571', margin: 0, fontStyle: 'italic' }}>
+                <p style={{ fontSize: '0.66rem', color: '#a3a3a3', margin: 0, fontStyle: 'italic' }}>
                   Urutan 1 · 22 May 2026 🤍
                 </p>
               </div>
@@ -951,10 +951,10 @@ export default function ScrapbookBook({
                     width: '15px',
                     height: '15px',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #ff758f 50%, #991b1b 100%)',
+                    background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #a3a3a3 50%, #1a1a1a 100%)',
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
                     zIndex: 20,
-                    border: '1.5px solid #ffffff',
+                    border: '1.5px solid rgba(255,255,255,0.5)',
                   }}
                 />
 
@@ -987,7 +987,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '0.92rem',
-                    color: '#704250',
+                    color: '#d4d4d4',
                     textAlign: 'center',
                     marginTop: '5px',
                     lineHeight: '1.2',
@@ -1000,8 +1000,8 @@ export default function ScrapbookBook({
               {/* Note Sheet */}
               <div
                 style={{
-                  background: '#fefcf8',
-                  border: '1px solid #ebd9df',
+                  background: '#141414',
+                  border: '1px solid rgba(255,255,255,0.14)',
                   borderRadius: '10px',
                   padding: '9px 11px 9px 24px',
                   width: '100%',
@@ -1018,7 +1018,7 @@ export default function ScrapbookBook({
                     left: '9px',
                     width: '9px',
                     height: '18px',
-                    border: '2px solid #d4af37',
+                    border: '2px solid #a3a3a3',
                     borderRadius: '4px',
                     zIndex: 10,
                   }}
@@ -1027,7 +1027,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '0.96rem',
-                    color: '#4a2c38',
+                    color: '#e5e5e5',
                     lineHeight: '1.26',
                     margin: 0,
                   }}
@@ -1045,11 +1045,11 @@ export default function ScrapbookBook({
                   gap: '5px',
                   fontSize: '0.76rem',
                   fontWeight: '600',
-                  color: '#ff4d6d',
+                  color: '#f5f5f5',
                   cursor: 'pointer',
                   padding: '4px 12px',
                   borderRadius: '16px',
-                  background: 'rgba(255, 117, 143, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                 }}
               >
                 <span>Balik ke Pameran 02</span>
@@ -1069,19 +1069,19 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '6px 14px',
                   borderRadius: '16px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: '#161616',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '8px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   PAMERAN 02 · 11 JUNI 2026
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: '#2e1c24', margin: 0 }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: '#f5f5f5', margin: 0 }}>
                   Urutan 2 · Acara Wisuda
                 </h3>
               </div>
@@ -1091,14 +1091,14 @@ export default function ScrapbookBook({
                 style={{
                   width: '100%',
                   maxWidth: '290px',
-                  background: '#fffdfa',
-                  border: '1px solid #ebd9df',
+                  background: '#141414',
+                  border: '1px solid rgba(255,255,255,0.14)',
                   borderRadius: '10px',
                   padding: '12px 12px 10px',
                   position: 'relative',
                   boxShadow: '0 4px 14px rgba(0,0,0,0.05)',
                   marginBottom: '8px',
-                  backgroundImage: 'repeating-linear-gradient(#fffdfa, #fffdfa 22px, #f2e2e7 23px)',
+                  backgroundImage: 'repeating-linear-gradient(#141414, #141414 22px, #242424 23px)',
                   lineHeight: '23px',
                 }}
               >
@@ -1109,7 +1109,7 @@ export default function ScrapbookBook({
                     left: '35%',
                     width: '65px',
                     height: '14px',
-                    background: 'rgba(167, 196, 178, 0.8)',
+                    background: 'rgba(255, 255, 255, 0.18)',
                     zIndex: 15,
                     transform: 'rotate(2deg)',
                   }}
@@ -1119,7 +1119,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '1.12rem',
-                    color: '#381e28',
+                    color: '#e5e5e5',
                     margin: 0,
                     paddingTop: '2px',
                     textAlign: 'center',
@@ -1169,7 +1169,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '0.96rem',
-                    color: '#704250',
+                    color: '#d4d4d4',
                     textAlign: 'center',
                     marginTop: '5px',
                     lineHeight: '1.25',
@@ -1188,11 +1188,11 @@ export default function ScrapbookBook({
                   gap: '5px',
                   fontSize: '0.76rem',
                   fontWeight: '600',
-                  color: '#ff4d6d',
+                  color: '#f5f5f5',
                   cursor: 'pointer',
                   padding: '4px 12px',
                   borderRadius: '16px',
-                  background: 'rgba(255, 117, 143, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                 }}
               >
                 <span>Buka 6 Potret Kenangan</span>
@@ -1212,22 +1212,22 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '8px 16px',
                   borderRadius: '18px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: '#161616',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '8px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   PAMERAN 03
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#2e1c24', margin: '0 0 2px 0' }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#f5f5f5', margin: '0 0 2px 0' }}>
                   6 Potret Kenangan Kita (2026)
                 </h3>
-                <p style={{ fontSize: '0.68rem', color: '#8c6571', margin: 0, fontStyle: 'italic' }}>
+                <p style={{ fontSize: '0.68rem', color: '#a3a3a3', margin: 0, fontStyle: 'italic' }}>
                   Ketuk foto untuk memperbesar (zoom) 🔍
                 </p>
               </div>
@@ -1251,8 +1251,8 @@ export default function ScrapbookBook({
                     }
                   }}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.92)',
-                    border: '1px solid #ffd1dc',
+                    background: 'rgba(22, 22, 22, 0.94)',
+                    border: '1px solid rgba(255,255,255,0.2)',
                     borderRadius: '50%',
                     width: '22px',
                     height: '22px',
@@ -1260,10 +1260,10 @@ export default function ScrapbookBook({
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#ff4d6d',
+                    color: '#f5f5f5',
                     padding: 0,
                     flexShrink: 0,
-                    boxShadow: '0 1px 4px rgba(255, 77, 109, 0.15)',
+                    boxShadow: '0 1px 4px rgba(0, 0, 0, 0.4)',
                   }}
                   title="Geser Tab ke Kiri"
                 >
@@ -1291,15 +1291,15 @@ export default function ScrapbookBook({
                       style={{
                         padding: '4px 9px',
                         borderRadius: '13px',
-                        border: activePhotoIdx === idx ? '1.5px solid #ff4d6d' : '1px solid #ffd1dc',
-                        background: activePhotoIdx === idx ? '#ff4d6d' : '#ffffff',
-                        color: activePhotoIdx === idx ? '#ffffff' : '#704250',
+                        border: activePhotoIdx === idx ? '1.5px solid #f5f5f5' : '1px solid rgba(255,255,255,0.18)',
+                        background: activePhotoIdx === idx ? '#333333' : '#141414',
+                        color: activePhotoIdx === idx ? '#ffffff' : '#b3b3b3',
                         fontSize: '0.68rem',
                         fontWeight: activePhotoIdx === idx ? '700' : '500',
                         cursor: 'pointer',
                         whiteSpace: 'nowrap',
                         transition: 'all 0.2s ease',
-                        boxShadow: activePhotoIdx === idx ? '0 2px 6px rgba(255, 77, 109, 0.3)' : 'none',
+                        boxShadow: activePhotoIdx === idx ? '0 2px 6px rgba(0, 0, 0, 0.55)' : 'none',
                         flexShrink: 0,
                       }}
                     >
@@ -1316,8 +1316,8 @@ export default function ScrapbookBook({
                     }
                   }}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.92)',
-                    border: '1px solid #ffd1dc',
+                    background: 'rgba(22, 22, 22, 0.94)',
+                    border: '1px solid rgba(255,255,255,0.2)',
                     borderRadius: '50%',
                     width: '22px',
                     height: '22px',
@@ -1325,10 +1325,10 @@ export default function ScrapbookBook({
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#ff4d6d',
+                    color: '#f5f5f5',
                     padding: 0,
                     flexShrink: 0,
-                    boxShadow: '0 1px 4px rgba(255, 77, 109, 0.15)',
+                    boxShadow: '0 1px 4px rgba(0, 0, 0, 0.4)',
                   }}
                   title="Geser Tab ke Kanan"
                 >
@@ -1353,7 +1353,7 @@ export default function ScrapbookBook({
                   style={{
                     flex: 1,
                     height: '3.5px',
-                    background: 'rgba(255, 117, 143, 0.16)',
+                    background: 'rgba(255, 255, 255, 0.14)',
                     borderRadius: '3px',
                     overflow: 'hidden',
                     marginRight: '8px',
@@ -1365,7 +1365,7 @@ export default function ScrapbookBook({
                     style={{
                       width: isAutoPlay ? `${autoProgress}%` : '0%',
                       height: '100%',
-                      background: 'linear-gradient(90deg, #ff758f, #ff4d6d)',
+                      background: 'linear-gradient(90deg, #a3a3a3, #ffffff)',
                       borderRadius: '3px',
                       transition: 'width 0.1s linear',
                     }}
@@ -1379,12 +1379,12 @@ export default function ScrapbookBook({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '3px',
-                    background: isAutoPlay ? '#fff0f3' : '#f3f4f6',
-                    border: `1px solid ${isAutoPlay ? '#fecdd3' : '#e5e7eb'}`,
+                    background: isAutoPlay ? '#262626' : '#141414',
+                    border: `1px solid ${isAutoPlay ? 'rgba(255,255,255,0.32)' : 'rgba(255,255,255,0.14)'}`,
                     borderRadius: '10px',
                     padding: '2px 7px',
                     fontSize: '0.62rem',
-                    color: isAutoPlay ? '#e11d48' : '#6b7280',
+                    color: isAutoPlay ? '#f5f5f5' : '#8a8a8a',
                     cursor: 'pointer',
                     fontWeight: '600',
                     whiteSpace: 'nowrap',
@@ -1450,10 +1450,10 @@ export default function ScrapbookBook({
                         width: '16px',
                         height: '16px',
                         borderRadius: '50%',
-                        background: `radial-gradient(circle at 35% 35%, #ffffff 0%, ${currentPhoto.pinColor} 50%, #991b1b 100%)`,
+                        background: `radial-gradient(circle at 35% 35%, #ffffff 0%, ${currentPhoto.pinColor} 50%, #1a1a1a 100%)`,
                         boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
                         zIndex: 20,
-                        border: '1.5px solid #ffffff',
+                        border: '1.5px solid rgba(255,255,255,0.5)',
                       }}
                     />
 
@@ -1463,16 +1463,16 @@ export default function ScrapbookBook({
                         position: 'absolute',
                         bottom: '8px',
                         right: '8px',
-                        border: '1.5px dashed #b05d6f',
+                        border: '1.5px dashed rgba(255,255,255,0.35)',
                         borderRadius: '6px',
                         padding: '2px 5px',
                         fontSize: '0.58rem',
                         fontWeight: '800',
-                        color: '#b05d6f',
+                        color: '#d4d4d4',
                         transform: 'rotate(-5deg)',
                         opacity: 0.85,
                         zIndex: 10,
-                        background: 'rgba(255,255,255,0.85)',
+                        background: 'rgba(20,20,20,0.9)',
                       }}
                     >
                       {currentPhoto.stamp}
@@ -1511,10 +1511,10 @@ export default function ScrapbookBook({
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
-                      <p style={{ fontSize: '0.64rem', color: '#9e7b87', margin: 0, paddingLeft: '2px' }}>
+                      <p style={{ fontSize: '0.64rem', color: '#a3a3a3', margin: 0, paddingLeft: '2px' }}>
                         {currentPhoto.date}
                       </p>
-                      <span style={{ fontSize: '0.6rem', color: '#ff758f', fontWeight: '600' }}>
+                      <span style={{ fontSize: '0.6rem', color: '#d4d4d4', fontWeight: '600' }}>
                         Geser foto ↔
                       </span>
                     </div>
@@ -1525,8 +1525,8 @@ export default function ScrapbookBook({
               {/* Handwritten Quote Box for the Active Photo */}
               <div
                 style={{
-                  background: '#fefcf8',
-                  border: '1px solid #ebd9df',
+                  background: '#141414',
+                  border: '1px solid rgba(255,255,255,0.14)',
                   borderRadius: '10px',
                   padding: '8px 12px',
                   width: '100%',
@@ -1540,7 +1540,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '0.98rem',
-                    color: '#381e28',
+                    color: '#e5e5e5',
                     lineHeight: '1.28',
                     margin: 0,
                   }}
@@ -1561,12 +1561,12 @@ export default function ScrapbookBook({
                 <button
                   onClick={() => handleSelectPhoto(activePhotoIdx > 0 ? activePhotoIdx - 1 : alfinPhotos.length - 1)}
                   style={{
-                    background: '#ffffff',
-                    border: '1px solid #ffd1dc',
+                    background: '#1a1a1a',
+                    border: '1px solid rgba(255,255,255,0.2)',
                     borderRadius: '14px',
                     padding: '3px 8px',
                     fontSize: '0.72rem',
-                    color: '#b05d6f',
+                    color: '#d4d4d4',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -1577,19 +1577,19 @@ export default function ScrapbookBook({
                   <span>Sebelumnya</span>
                 </button>
 
-                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#ff4d6d' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#f5f5f5' }}>
                   {activePhotoIdx + 1} / {alfinPhotos.length}
                 </span>
 
                 <button
                   onClick={() => handleSelectPhoto((activePhotoIdx + 1) % alfinPhotos.length)}
                   style={{
-                    background: '#ffffff',
-                    border: '1px solid #ffd1dc',
+                    background: '#1a1a1a',
+                    border: '1px solid rgba(255,255,255,0.2)',
                     borderRadius: '14px',
                     padding: '3px 8px',
                     fontSize: '0.72rem',
-                    color: '#b05d6f',
+                    color: '#d4d4d4',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -1610,11 +1610,11 @@ export default function ScrapbookBook({
                   gap: '5px',
                   fontSize: '0.76rem',
                   fontWeight: '600',
-                  color: '#ff4d6d',
+                  color: '#f5f5f5',
                   cursor: 'pointer',
                   padding: '4px 10px',
                   borderRadius: '14px',
-                  background: 'rgba(255, 117, 143, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                 }}
               >
                 <span>Buka Pameran 04: Lagu Kita</span>
@@ -1634,19 +1634,19 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '8px 16px',
                   borderRadius: '18px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: '#161616',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '10px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   PAMERAN 04
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#2e1c24', margin: 0 }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#f5f5f5', margin: 0 }}>
                   Lagu yg membawa kamu ke aku
                 </h3>
               </div>
@@ -1654,8 +1654,8 @@ export default function ScrapbookBook({
               {/* Memo Note Text */}
               <div
                 style={{
-                  background: '#fffdfa',
-                  border: '1px solid #ebd9df',
+                  background: '#141414',
+                  border: '1px solid rgba(255,255,255,0.14)',
                   borderRadius: '10px',
                   padding: '12px 14px',
                   width: '100%',
@@ -1668,7 +1668,7 @@ export default function ScrapbookBook({
                   style={{
                     fontFamily: 'var(--font-handwriting)',
                     fontSize: '1.12rem',
-                    color: '#3d202b',
+                    color: '#e5e5e5',
                     lineHeight: '1.35',
                     margin: 0,
                   }}
@@ -1682,22 +1682,22 @@ export default function ScrapbookBook({
                 style={{
                   width: '100%',
                   maxWidth: '290px',
-                  background: '#ffffff',
+                  background: '#1a1a1a',
                   borderRadius: '14px',
                   padding: '12px',
-                  boxShadow: '0 6px 20px rgba(180, 80, 110, 0.12)',
-                  border: '1.5px solid #fce7f3',
+                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.6)',
+                  border: '1.5px solid rgba(255,255,255,0.16)',
                   marginBottom: '14px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#ff4d6d', fontWeight: '700' }}>AUDIO GUIDE</span>
-                  <span style={{ fontSize: '0.68rem', color: '#9e7b87', fontWeight: '600' }}>● No. 04</span>
+                  <span style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#f5f5f5', fontWeight: '700' }}>AUDIO GUIDE</span>
+                  <span style={{ fontSize: '0.68rem', color: '#a3a3a3', fontWeight: '600' }}>● No. 04</span>
                 </div>
 
                 <div
                   style={{
-                    background: 'linear-gradient(135deg, #2b1055 0%, #431057 50%, #591a53 100%)',
+                    background: 'linear-gradient(135deg, #111111 0%, #1c1c1c 55%, #0a0a0a 100%)',
                     borderRadius: '10px',
                     padding: '12px 10px',
                     color: '#ffffff',
@@ -1726,7 +1726,7 @@ export default function ScrapbookBook({
                         width: '20px',
                         height: '20px',
                         borderRadius: '50%',
-                        background: '#ff4d6d',
+                        background: '#2e2e2e',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1753,7 +1753,7 @@ export default function ScrapbookBook({
                           style={{
                             width: '3px',
                             height: isPlaying ? `${Math.sin(i * 1.5) * 5 + 6}px` : '3px',
-                            background: '#ff758f',
+                            background: '#d4d4d4',
                             borderRadius: '2px',
                             transition: 'height 0.2s ease',
                           }}
@@ -1769,7 +1769,7 @@ export default function ScrapbookBook({
                       width: '34px',
                       height: '34px',
                       borderRadius: '50%',
-                      background: '#1db954',
+                      background: '#2e2e2e',
                       border: 'none',
                       color: '#ffffff',
                       display: 'flex',
@@ -1793,11 +1793,11 @@ export default function ScrapbookBook({
                   gap: '5px',
                   fontSize: '0.78rem',
                   fontWeight: '600',
-                  color: '#ff4d6d',
+                  color: '#f5f5f5',
                   cursor: 'pointer',
                   padding: '5px 12px',
                   borderRadius: '16px',
-                  background: 'rgba(255, 117, 143, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                 }}
               >
                 <span>Buka Pameran 05: Surat Cinta 💌</span>
@@ -1817,19 +1817,19 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '8px 16px',
                   borderRadius: '18px',
-                  border: '2px double #b05d6f',
-                  background: '#fff9fa',
-                  boxShadow: '0 3px 10px rgba(176, 93, 111, 0.1)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: '#161616',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '10px',
                   textAlign: 'center',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#b05d6f', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.68rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   PAMERAN 05
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#2e1c24', margin: 0 }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#f5f5f5', margin: 0 }}>
                   Sepucuk Surat Dari Lubuk Hatiku
                 </h3>
               </div>
@@ -1853,10 +1853,10 @@ export default function ScrapbookBook({
                     style={{
                       width: '100%',
                       height: '155px',
-                      background: 'linear-gradient(145deg, #fce7f3 0%, #fbcfe8 100%)',
-                      border: '2px solid #f472b6',
+                      background: 'linear-gradient(145deg, #171717 0%, #222222 100%)',
+                      border: '2px solid rgba(255,255,255,0.26)',
                       borderRadius: '12px',
-                      boxShadow: '0 8px 20px rgba(244, 114, 182, 0.25)',
+                      boxShadow: '0 8px 20px rgba(0, 0, 0, 0.65)',
                       cursor: 'pointer',
                       position: 'relative',
                       display: 'flex',
@@ -1874,7 +1874,7 @@ export default function ScrapbookBook({
                         left: 0,
                         right: 0,
                         height: '75px',
-                        background: 'linear-gradient(180deg, #f9a8d4 0%, #f472b6 100%)',
+                        background: 'linear-gradient(180deg, #2a2a2a 0%, #1f1f1f 100%)',
                         clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
                         transformOrigin: 'top center',
                         zIndex: 10,
@@ -1891,9 +1891,9 @@ export default function ScrapbookBook({
                         width: '50px',
                         height: '50px',
                         borderRadius: '50%',
-                        background: 'radial-gradient(circle, #ff4d6d 0%, #c9184a 70%, #800f2f 100%)',
-                        border: '2.5px solid #ffd1dc',
-                        boxShadow: '0 4px 12px rgba(201, 24, 74, 0.4)',
+                        background: 'radial-gradient(circle, #333333 0%, #1a1a1a 70%, #0a0a0a 100%)',
+                        border: '2.5px solid rgba(255,255,255,0.38)',
+                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.7)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -1905,7 +1905,7 @@ export default function ScrapbookBook({
                       <span style={{ fontSize: '0.48rem', fontWeight: '800', letterSpacing: '0.5px' }}>BUKA</span>
                     </div>
 
-                    <p style={{ position: 'absolute', bottom: '10px', fontSize: '0.78rem', color: '#831843', fontWeight: '600' }}>
+                    <p style={{ position: 'absolute', bottom: '10px', fontSize: '0.78rem', color: '#e5e5e5', fontWeight: '600' }}>
                       Ketuk segel untuk membuka surat 💌
                     </p>
                   </div>
@@ -1915,11 +1915,11 @@ export default function ScrapbookBook({
                     ref={letterRef}
                     style={{
                       width: '100%',
-                      background: '#fffdfa',
-                      border: '1.5px solid #f9a8d4',
+                      background: '#141414',
+                      border: '1.5px solid rgba(255,255,255,0.22)',
                       borderRadius: '12px',
                       padding: '14px 12px 16px',
-                      boxShadow: '0 8px 25px rgba(180, 80, 110, 0.18)',
+                      boxShadow: '0 8px 25px rgba(0, 0, 0, 0.65)',
                       position: 'relative',
                     }}
                   >
@@ -1931,25 +1931,25 @@ export default function ScrapbookBook({
                         alignItems: 'center',
                         marginBottom: '10px',
                         padding: '4px 8px',
-                        background: 'rgba(255, 117, 143, 0.08)',
+                        background: 'rgba(255, 255, 255, 0.06)',
                         borderRadius: '10px',
-                        border: '1px solid rgba(255, 182, 193, 0.4)',
+                        border: '1px solid rgba(255, 255, 255, 0.16)',
                       }}
                     >
                       {visibleWordCount < totalLetterWords ? (
                         <>
-                          <span style={{ fontSize: '0.68rem', color: '#db2777', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: '600' }}>
+                          <span style={{ fontSize: '0.68rem', color: '#e5e5e5', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: '600' }}>
                             <span>✍️ Menulis kata demi kata...</span>
                           </span>
                           <button
                             onClick={handleShowAllLetterText}
                             style={{
-                              background: '#ffffff',
-                              border: '1px solid #ffd1dc',
+                              background: '#1a1a1a',
+                              border: '1px solid rgba(255,255,255,0.2)',
                               borderRadius: '10px',
                               padding: '3px 9px',
                               fontSize: '0.63rem',
-                              color: '#ff4d6d',
+                              color: '#f5f5f5',
                               fontWeight: '700',
                               cursor: 'pointer',
                               whiteSpace: 'nowrap',
@@ -1962,18 +1962,18 @@ export default function ScrapbookBook({
                         </>
                       ) : (
                         <>
-                          <span style={{ fontSize: '0.68rem', color: '#8c6571', fontStyle: 'italic' }}>
+                          <span style={{ fontSize: '0.68rem', color: '#a3a3a3', fontStyle: 'italic' }}>
                             Surat cinta selesai ditulis 💌
                           </span>
                           <button
                             onClick={handleRestartTyping}
                             style={{
-                              background: '#ffffff',
-                              border: '1px solid #ffd1dc',
+                              background: '#1a1a1a',
+                              border: '1px solid rgba(255,255,255,0.2)',
                               borderRadius: '10px',
                               padding: '2px 8px',
                               fontSize: '0.64rem',
-                              color: '#ff4d6d',
+                              color: '#f5f5f5',
                               fontWeight: '600',
                               cursor: 'pointer',
                             }}
@@ -1994,7 +1994,7 @@ export default function ScrapbookBook({
                           width: '152px',
                           padding: '7px 7px 10px',
                           transform: 'rotate(-1.5deg)',
-                          boxShadow: '0 6px 18px rgba(180, 80, 110, 0.16)',
+                          boxShadow: '0 6px 18px rgba(0, 0, 0, 0.65)',
                           cursor: 'pointer',
                           position: 'relative',
                         }}
@@ -2008,7 +2008,7 @@ export default function ScrapbookBook({
                             transform: 'translateX(-50%)',
                             width: '56px',
                             height: '14px',
-                            background: 'rgba(255, 214, 102, 0.72)',
+                            background: 'rgba(255, 255, 255, 0.2)',
                             boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
                             zIndex: 5,
                             borderRadius: '1px',
@@ -2019,7 +2019,7 @@ export default function ScrapbookBook({
                           alt="First time kita ngedate 14 July 2026"
                           style={{ width: '100%', height: '145px', objectFit: 'cover', objectPosition: 'center 20%', borderRadius: '4px', display: 'block' }}
                         />
-                        <p style={{ fontFamily: 'var(--font-handwriting)', fontSize: '0.82rem', color: '#704250', textAlign: 'center', margin: '4px 0 0 0', lineHeight: 1.2, whiteSpace: 'nowrap' }}>
+                        <p style={{ fontFamily: 'var(--font-handwriting)', fontSize: '0.82rem', color: '#d4d4d4', textAlign: 'center', margin: '4px 0 0 0', lineHeight: 1.2, whiteSpace: 'nowrap' }}>
                           14 July · first date ♡
                         </p>
                       </div>
@@ -2028,7 +2028,7 @@ export default function ScrapbookBook({
                     {/* Greeting Header */}
                     <div style={{ textAlign: 'left', marginBottom: '8px' }}>
                       <span style={{ fontSize: '1.1rem' }}>💌</span>
-                      <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#c9184a', margin: '2px 0 0 0', fontWeight: '700' }}>
+                      <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#ffffff', margin: '2px 0 0 0', fontWeight: '700' }}>
                         Untuk Sayangku
                       </h4>
                     </div>
@@ -2038,7 +2038,7 @@ export default function ScrapbookBook({
                       style={{
                         fontFamily: 'var(--font-handwriting)',
                         fontSize: '1.12rem',
-                        color: '#381e28',
+                        color: '#e5e5e5',
                         lineHeight: '1.55',
                         textAlign: 'left',
                       }}
@@ -2050,8 +2050,8 @@ export default function ScrapbookBook({
 
                         if (sec.type === 'accent_h') {
                           return (
-                            <div key={sec.id} style={{ margin: '14px 0 6px', borderLeft: '3px solid #ff758f', paddingLeft: '8px' }}>
-                              <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: '#c9184a', fontWeight: '700', margin: 0 }}>
+                            <div key={sec.id} style={{ margin: '14px 0 6px', borderLeft: '3px solid rgba(255,255,255,0.45)', paddingLeft: '8px' }}>
+                              <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: '#ffffff', fontWeight: '700', margin: 0 }}>
                                 {wordsToShow.join(' ')}
                                 {isCurrentlyTypingThis && <span className="typewriter-cursor">|</span>}
                               </p>
@@ -2062,7 +2062,7 @@ export default function ScrapbookBook({
                         if (sec.type === 'bullet') {
                           return (
                             <div key={sec.id} style={{ marginBottom: '5px' }}>
-                              <p style={{ margin: 0, color: '#704250' }}>
+                              <p style={{ margin: 0, color: '#d4d4d4' }}>
                                 {wordsToShow.join(' ')}
                                 {isCurrentlyTypingThis && <span className="typewriter-cursor">|</span>}
                               </p>
@@ -2073,7 +2073,7 @@ export default function ScrapbookBook({
                         if (sec.type === 'signoff_love') {
                           return (
                             <div key={sec.id} style={{ textAlign: 'right', marginTop: '16px' }}>
-                              <p style={{ margin: '0 0 3px 0', fontSize: '1.16rem', color: '#c9184a', fontWeight: '700' }}>
+                              <p style={{ margin: '0 0 3px 0', fontSize: '1.16rem', color: '#ffffff', fontWeight: '700' }}>
                                 {wordsToShow.join(' ')}
                                 {isCurrentlyTypingThis && <span className="typewriter-cursor">|</span>}
                               </p>
@@ -2084,7 +2084,7 @@ export default function ScrapbookBook({
                         if (sec.type === 'signoff_sub') {
                           return (
                             <div key={sec.id} style={{ textAlign: 'right' }}>
-                              <p style={{ margin: '0 0 2px 0', fontSize: '1.04rem', color: '#b05d6f', fontStyle: 'italic' }}>
+                              <p style={{ margin: '0 0 2px 0', fontSize: '1.04rem', color: '#d4d4d4', fontStyle: 'italic' }}>
                                 {wordsToShow.join(' ')}
                                 {isCurrentlyTypingThis && <span className="typewriter-cursor">|</span>}
                               </p>
@@ -2106,7 +2106,7 @@ export default function ScrapbookBook({
                         if (sec.type === 'signoff_name') {
                           return (
                             <div key={sec.id} style={{ textAlign: 'right' }}>
-                              <p style={{ margin: '2px 0 0 0', fontSize: '1.28rem', fontWeight: '700', color: '#c9184a' }}>
+                              <p style={{ margin: '2px 0 0 0', fontSize: '1.28rem', fontWeight: '700', color: '#ffffff' }}>
                                 {wordsToShow.join(' ')}
                                 {isCurrentlyTypingThis && <span className="typewriter-cursor">|</span>}
                               </p>
@@ -2132,11 +2132,11 @@ export default function ScrapbookBook({
                           }}
                           style={{
                             background: 'transparent',
-                            border: '1px dashed #f472b6',
+                            border: '1px dashed rgba(255,255,255,0.32)',
                             borderRadius: '12px',
                             padding: '4px 12px',
                             fontSize: '0.72rem',
-                            color: '#db2777',
+                            color: '#e5e5e5',
                             cursor: 'pointer',
                           }}
                         >
@@ -2157,11 +2157,11 @@ export default function ScrapbookBook({
                   gap: '5px',
                   fontSize: '0.78rem',
                   fontWeight: '600',
-                  color: '#ff4d6d',
+                  color: '#f5f5f5',
                   cursor: 'pointer',
                   padding: '4px 12px',
                   borderRadius: '16px',
-                  background: 'rgba(255, 117, 143, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.08)',
                 }}
               >
                 <span>Halaman Terakhir: Petasan 2027 🎆</span>
@@ -2181,18 +2181,18 @@ export default function ScrapbookBook({
                   display: 'inline-block',
                   padding: '8px 16px',
                   borderRadius: '18px',
-                  border: '2px double #b45309',
-                  background: 'linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%)',
-                  boxShadow: '0 3px 10px rgba(217, 119, 6, 0.14)',
+                  border: '2px double rgba(255,255,255,0.28)',
+                  background: 'linear-gradient(135deg, #161616 0%, #111111 100%)',
+                  boxShadow: '0 3px 10px rgba(0, 0, 0, 0.5)',
                   marginBottom: '8px',
                   width: '100%',
                   maxWidth: '290px',
                 }}
               >
-                <p style={{ fontSize: '0.66rem', letterSpacing: '2px', color: '#b45309', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
+                <p style={{ fontSize: '0.66rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', margin: '0 0 2px 0' }}>
                   🎆 PAMERAN TERAKHIR · 2027
                 </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#2e1c24', margin: 0 }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#f5f5f5', margin: 0 }}>
                   Apresiasi &amp; Petasan Tahun Baru
                 </h3>
               </div>
@@ -2206,7 +2206,7 @@ export default function ScrapbookBook({
                     width: '100%',
                     height: '100%',
                     objectFit: 'contain',
-                    filter: 'drop-shadow(0 6px 14px rgba(255, 117, 143, 0.3))',
+                    filter: 'drop-shadow(0 6px 16px rgba(255, 255, 255, 0.22))',
                     animation: 'pulseGlow 2.5s infinite alternate',
                   }}
                 />
@@ -2215,34 +2215,34 @@ export default function ScrapbookBook({
               {/* Appreciation Card */}
               <div
                 style={{
-                  background: '#fffbfd',
-                  border: '1.5px solid #fde68a',
+                  background: '#141414',
+                  border: '1.5px solid rgba(255,255,255,0.22)',
                   borderRadius: '12px',
                   padding: '10px 12px',
                   width: '100%',
                   maxWidth: '290px',
-                  boxShadow: '0 4px 14px rgba(180, 80, 110, 0.08)',
+                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.55)',
                   marginBottom: '12px',
                 }}
               >
-                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#b45309', fontWeight: '800', textTransform: 'uppercase', marginBottom: '2px' }}>
+                <p style={{ fontSize: '0.64rem', letterSpacing: '2px', color: '#d4d4d4', fontWeight: '800', textTransform: 'uppercase', marginBottom: '2px' }}>
                   HAPPY NEW YEAR 2027
                 </p>
-                <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', color: '#2e1c24', margin: '0 0 4px 0', fontStyle: 'italic' }}>
+                <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', color: '#f5f5f5', margin: '0 0 4px 0', fontStyle: 'italic' }}>
                   Thank You for Staying, Alfin...
                 </h4>
-                <p style={{ fontSize: '0.78rem', color: '#8c6571', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: '0.78rem', color: '#a3a3a3', margin: '0 0 8px 0' }}>
                   Terima kasih sudah menemani sepanjang 2026. Semoga 2027 membawa banyak kebahagiaan untuk kita berdua.
                 </p>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', justifyContent: 'center' }}>
-                  <span style={{ fontSize: '0.64rem', background: '#fef3c7', color: '#92400e', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
+                  <span style={{ fontSize: '0.64rem', background: '#222222', color: '#e5e5e5', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
                     🎆 New Year · 2027
                   </span>
-                  <span style={{ fontSize: '0.64rem', background: '#ffe4ea', color: '#c9184a', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
+                  <span style={{ fontSize: '0.64rem', background: '#222222', color: '#ffffff', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
                     🌸 Pink rose · Gratitude
                   </span>
-                  <span style={{ fontSize: '0.64rem', background: '#e0f2fe', color: '#0369a1', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
+                  <span style={{ fontSize: '0.64rem', background: '#1f1f1f', color: '#d4d4d4', padding: '2px 7px', borderRadius: '10px', fontWeight: '600' }}>
                     🦋 Blue hydrangea · Devotion
                   </span>
                 </div>
@@ -2254,9 +2254,9 @@ export default function ScrapbookBook({
                 style={{
                   width: '100%',
                   maxWidth: '286px',
-                  background: 'linear-gradient(135deg, #2b1055 0%, #7d1d4d 50%, #d97706 100%)',
+                  background: 'linear-gradient(135deg, #1f1f1f 0%, #0f0f0f 55%, #2a2a2a 100%)',
                   color: '#ffffff',
-                  border: '2px solid #ffe9a8',
+                  border: '2px solid rgba(255,255,255,0.55)',
                   borderRadius: '26px',
                   padding: '11px 18px',
                   fontSize: '0.9rem',
@@ -2266,11 +2266,11 @@ export default function ScrapbookBook({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '7px',
-                  boxShadow: '0 6px 22px rgba(125, 29, 77, 0.45), 0 0 18px rgba(255, 209, 102, 0.3)',
+                  boxShadow: '0 6px 22px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.16)',
                   marginBottom: '10px',
                 }}
               >
-                <Sparkles size={17} color="#ffe9a8" />
+                <Sparkles size={17} color="#e5e5e5" />
                 <span>Nyalakan Petasan 2027 🎆</span>
               </button>
 
@@ -2280,7 +2280,7 @@ export default function ScrapbookBook({
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#a8828f',
+                  color: '#a3a3a3',
                   fontSize: '0.75rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -2319,7 +2319,7 @@ export default function ScrapbookBook({
                 style={{
                   width: '28px',
                   height: '28px',
-                  background: 'linear-gradient(135deg, transparent 50%, #f472b6 50%)',
+                  background: 'linear-gradient(135deg, transparent 50%, #404040 50%)',
                   boxShadow: '-2px -2px 5px rgba(0,0,0,0.12)',
                   borderRadius: '0 0 12px 0',
                 }}
@@ -2350,7 +2350,7 @@ export default function ScrapbookBook({
                 style={{
                   width: '28px',
                   height: '28px',
-                  background: 'linear-gradient(225deg, transparent 50%, #f472b6 50%)',
+                  background: 'linear-gradient(225deg, transparent 50%, #404040 50%)',
                   boxShadow: '2px -2px 5px rgba(0,0,0,0.12)',
                   borderRadius: '0 0 0 12px',
                 }}
@@ -2379,18 +2379,18 @@ export default function ScrapbookBook({
           onClick={handlePrevPage}
           disabled={currentPage === 0 || isFlipping}
           style={{
-            background: currentPage === 0 ? 'rgba(255,255,255,0.4)' : '#ffffff',
-            border: '1.5px solid #ffccd5',
+            background: currentPage === 0 ? 'rgba(24,24,24,0.55)' : '#ffffff',
+            border: '1.5px solid rgba(255,255,255,0.2)',
             borderRadius: '20px',
             padding: '6px 14px',
             fontSize: '0.78rem',
             fontWeight: '600',
-            color: currentPage === 0 ? '#d1b5be' : '#b05d6f',
+            color: currentPage === 0 ? '#525252' : '#f5f5f5',
             display: 'flex',
             alignItems: 'center',
             gap: '4px',
             cursor: currentPage === 0 ? 'not-allowed' : 'pointer',
-            boxShadow: '0 2px 8px rgba(255, 117, 143, 0.15)',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.5)',
           }}
         >
           <ChevronLeft size={15} />
@@ -2408,7 +2408,7 @@ export default function ScrapbookBook({
                 width: currentPage === idx ? '18px' : '6px',
                 height: '6px',
                 borderRadius: '3px',
-                background: currentPage === idx ? '#ff4d6d' : '#ffd1dc',
+                background: currentPage === idx ? '#f5f5f5' : '#3a3a3a',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer',
               }}
@@ -2422,9 +2422,9 @@ export default function ScrapbookBook({
           disabled={currentPage === totalPages - 1 || isFlipping}
           style={{
             background: currentPage === totalPages - 1
-              ? 'rgba(255,255,255,0.4)'
-              : 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)',
-            border: '1.5px solid #ffffff',
+              ? 'rgba(24,24,24,0.55)'
+              : 'linear-gradient(135deg, #2e2e2e 0%, #171717 100%)',
+            border: '1.5px solid rgba(255,255,255,0.5)',
             borderRadius: '20px',
             padding: '6px 14px',
             fontSize: '0.78rem',
@@ -2434,7 +2434,7 @@ export default function ScrapbookBook({
             alignItems: 'center',
             gap: '4px',
             cursor: currentPage === totalPages - 1 ? 'not-allowed' : 'pointer',
-            boxShadow: '0 3px 10px rgba(255, 77, 109, 0.3)',
+            boxShadow: '0 3px 10px rgba(0, 0, 0, 0.55)',
           }}
         >
           <span>Selanjutnya</span>
@@ -2452,7 +2452,7 @@ export default function ScrapbookBook({
             position: 'fixed',
             inset: 0,
             zIndex: 999,
-            background: 'rgba(20, 8, 14, 0.88)',
+            background: 'rgba(0, 0, 0, 0.92)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
@@ -2464,7 +2464,7 @@ export default function ScrapbookBook({
             className="zoom-modal-content"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#ffffff',
+              background: '#1a1a1a',
               borderRadius: '16px',
               padding: '14px 14px 20px',
               maxWidth: '360px',
@@ -2483,9 +2483,9 @@ export default function ScrapbookBook({
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
-                background: '#ff4d6d',
+                background: '#2e2e2e',
                 color: '#ffffff',
-                border: '2px solid #ffffff',
+                border: '2px solid rgba(255,255,255,0.65)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2512,7 +2512,7 @@ export default function ScrapbookBook({
               style={{
                 fontFamily: 'var(--font-handwriting)',
                 fontSize: '1.25rem',
-                color: '#2e1c24',
+                color: '#f5f5f5',
                 margin: '0 0 6px 0',
                 lineHeight: '1.35',
               }}
@@ -2520,7 +2520,7 @@ export default function ScrapbookBook({
               "{selectedPhoto.caption}"
             </h4>
 
-            <p style={{ fontSize: '0.78rem', color: '#9e7b87', margin: 0 }}>
+            <p style={{ fontSize: '0.78rem', color: '#a3a3a3', margin: 0 }}>
               {selectedPhoto.date}
             </p>
           </div>
@@ -2536,7 +2536,7 @@ export default function ScrapbookBook({
             position: 'fixed',
             inset: 0,
             zIndex: 999,
-            background: 'radial-gradient(ellipse at 50% 35%, #1d1035 0%, #0a0514 60%, #030107 100%)',
+            background: 'radial-gradient(ellipse at 50% 35%, #111111 0%, #050505 60%, #000000 100%)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -2575,10 +2575,10 @@ export default function ScrapbookBook({
                 pointerEvents: 'auto',
                 background: 'rgba(255, 255, 255, 0.14)',
                 backdropFilter: 'blur(8px)',
-                border: '1px solid rgba(255, 233, 168, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
                 borderRadius: '20px',
                 padding: '6px 12px',
-                color: '#ffe9a8',
+                color: '#e5e5e5',
                 fontSize: '0.76rem',
                 fontWeight: '600',
                 display: 'flex',
@@ -2629,11 +2629,11 @@ export default function ScrapbookBook({
               style={{
                 fontSize: '0.72rem',
                 letterSpacing: '3.5px',
-                color: '#ffe9a8',
+                color: '#e5e5e5',
                 fontWeight: '700',
                 textTransform: 'uppercase',
                 marginBottom: '6px',
-                textShadow: '0 0 16px rgba(255, 209, 102, 0.65)',
+                textShadow: '0 0 16px rgba(255, 255, 255, 0.35)',
               }}
             >
               HAPPY NEW YEAR
@@ -2669,10 +2669,10 @@ export default function ScrapbookBook({
               zIndex: 10,
               width: '100%',
               maxWidth: '350px',
-              background: 'rgba(20, 9, 36, 0.72)',
+              background: 'rgba(12, 12, 12, 0.84)',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
-              border: '1.5px solid rgba(255, 233, 168, 0.5)',
+              border: '1.5px solid rgba(255, 255, 255, 0.25)',
               borderRadius: '22px',
               padding: '18px 16px',
               textAlign: 'center',
@@ -2683,7 +2683,7 @@ export default function ScrapbookBook({
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: '1.22rem',
-                color: '#ffe9a8',
+                color: '#e5e5e5',
                 margin: '0 0 6px 0',
               }}
             >
@@ -2693,7 +2693,7 @@ export default function ScrapbookBook({
               style={{
                 fontFamily: 'var(--font-handwriting)',
                 fontSize: '1.22rem',
-                color: '#fff5f7',
+                color: '#f5f5f5',
                 lineHeight: '1.45',
                 margin: '0 0 14px 0',
               }}
@@ -2705,15 +2705,15 @@ export default function ScrapbookBook({
               <button
                 onClick={handleLaunchMoreFireworks}
                 style={{
-                  background: 'linear-gradient(135deg, #ffd166 0%, #f59e0b 100%)',
-                  color: '#2e1024',
-                  border: '1.5px solid #fff8dc',
+                  background: 'linear-gradient(135deg, #f5f5f5 0%, #d4d4d4 100%)',
+                  color: '#111111',
+                  border: '1.5px solid rgba(255,255,255,0.75)',
                   borderRadius: '24px',
                   padding: '9px 16px',
                   fontSize: '0.82rem',
                   fontWeight: '700',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 16px rgba(245, 158, 11, 0.4)',
+                  boxShadow: '0 4px 16px rgba(255, 255, 255, 0.22)',
                 }}
               >
                 Tembak Petasan Lagi 🎆

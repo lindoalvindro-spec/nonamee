@@ -25,7 +25,7 @@ export default function PasscodeScreen({ onUnlock }) {
         size: 11 + ((i * 7) % 11),
         duration: 6 + ((i * 1.3) % 5),
         delay: (i * 0.45) % 4,
-        symbol: i % 4 === 0 ? '🎆' : i % 4 === 1 ? '✨' : i % 4 === 2 ? '🥂' : '💖',
+        symbol: i % 4 === 0 ? '🎆' : i % 4 === 1 ? '✨' : i % 4 === 2 ? '🤍' : '🖤',
       })),
     []
   );
@@ -69,8 +69,8 @@ export default function PasscodeScreen({ onUnlock }) {
 
       const btn = e.currentTarget;
       gsap.timeline()
-        .to(btn, { scale: 0.88, backgroundColor: '#ffe4ea', duration: 0.1 })
-        .to(btn, { scale: 1, backgroundColor: '#ffffff', duration: 0.25, ease: 'back.out(2)' });
+        .to(btn, { scale: 0.88, backgroundColor: '#2e2e2e', duration: 0.1 })
+        .to(btn, { scale: 1, backgroundColor: '#171717', duration: 0.25, ease: 'back.out(2)' });
 
       const targetDot = dotsRef.current?.children[pin.length];
       if (targetDot) {
@@ -104,12 +104,12 @@ export default function PasscodeScreen({ onUnlock }) {
       
       tl.to(dotsRef.current, {
         scale: 1.15,
-        filter: 'drop-shadow(0 0 15px #ff758f)',
+        filter: 'drop-shadow(0 0 14px rgba(255, 255, 255, 0.65))',
         duration: 0.3,
       })
       .to(cardRef.current, {
         scale: 1.03,
-        boxShadow: '0 20px 50px rgba(255, 117, 143, 0.4)',
+        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 255, 255, 0.16)',
         duration: 0.3,
       })
       .to(containerRef.current, {
@@ -131,8 +131,8 @@ export default function PasscodeScreen({ onUnlock }) {
       });
       
       gsap.fromTo(cardRef.current,
-        { border: '1.5px solid #ff4d6d', boxShadow: '0 0 25px rgba(255, 77, 109, 0.35)' },
-        { border: '1.5px solid rgba(255, 182, 193, 0.7)', boxShadow: '0 16px 40px rgba(255, 143, 163, 0.2)', duration: 0.8 }
+        { border: '1.5px solid #e5e5e5', boxShadow: '0 0 25px rgba(255, 255, 255, 0.22)' },
+        { border: '1.5px solid rgba(255, 255, 255, 0.16)', boxShadow: '0 20px 45px rgba(0, 0, 0, 0.8)', duration: 0.8 }
       );
       
       setTimeout(() => {
@@ -148,7 +148,7 @@ export default function PasscodeScreen({ onUnlock }) {
         position: 'absolute',
         inset: 0,
         zIndex: 100,
-        background: 'radial-gradient(circle at 50% 35%, #fffbfd 0%, #fff0f5 55%, #fce7f3 100%)',
+        background: 'radial-gradient(circle at 50% 35%, #141414 0%, #060606 55%, #000000 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -180,32 +180,32 @@ export default function PasscodeScreen({ onUnlock }) {
         ))}
       </div>
 
-      {/* Gentle Pink Backdrop Aura */}
+      {/* Subtle Monochrome Backdrop Aura */}
       <div
         style={{
           position: 'absolute',
           width: '280px',
           height: '280px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255, 182, 193, 0.45) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%)',
           filter: 'blur(35px)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Main White-Pink Passcode Card */}
+      {/* Main Black Passcode Card */}
       <div
         ref={cardRef}
         style={{
           width: '100%',
           maxWidth: '330px',
-          background: 'rgba(255, 255, 255, 0.92)',
+          background: 'rgba(16, 16, 16, 0.94)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
           borderRadius: '32px',
-          border: '1.5px solid rgba(255, 182, 193, 0.7)',
-          boxShadow: '0 20px 45px rgba(255, 143, 163, 0.22), 0 4px 15px rgba(0,0,0,0.03)',
-          padding: '24px 18px 20px',
+          border: '1.5px solid rgba(255, 255, 255, 0.16)',
+          boxShadow: '0 22px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04)',
+          padding: '22px 18px 18px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -215,18 +215,18 @@ export default function PasscodeScreen({ onUnlock }) {
       >
         {/* Decorative Sparkles */}
         <div style={{ position: 'absolute', top: '16px', left: '18px', opacity: 0.75 }}>
-          <Sparkles size={16} color="#ff758f" />
+          <Sparkles size={16} color="#d4d4d4" />
         </div>
         <div style={{ position: 'absolute', top: '16px', right: '18px', opacity: 0.75 }}>
-          <Sparkles size={16} color="#ff758f" />
+          <Sparkles size={16} color="#d4d4d4" />
         </div>
 
         {/* Top Animated Icon Container */}
         <div
           style={{
             position: 'relative',
-            width: '60px',
-            height: '60px',
+            width: '58px',
+            height: '58px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -240,42 +240,43 @@ export default function PasscodeScreen({ onUnlock }) {
               position: 'absolute',
               inset: 0,
               borderRadius: '50%',
-              border: '1.5px dashed rgba(255, 117, 143, 0.5)',
+              border: '1.5px dashed rgba(255, 255, 255, 0.35)',
             }}
           />
 
-          {/* Soft Pink Glowing Center Badge */}
+          {/* Obsidian & Silver Center Badge */}
           <div
             style={{
-              width: '46px',
-              height: '46px',
+              width: '44px',
+              height: '44px',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)',
+              background: 'linear-gradient(135deg, #2e2e2e 0%, #0d0d0d 100%)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 20px rgba(255, 77, 109, 0.35)',
+              boxShadow: '0 8px 20px rgba(0, 0, 0, 0.65)',
             }}
           >
-            <Lock size={20} color="#ffffff" />
+            <Lock size={19} color="#ffffff" />
           </div>
         </div>
 
         {/* Title Header */}
-        <div ref={titleRef} style={{ textAlign: 'center', marginBottom: '18px' }}>
+        <div ref={titleRef} style={{ textAlign: 'center', marginBottom: '16px' }}>
           <p
             style={{
               fontSize: '0.66rem',
               letterSpacing: '2px',
               textTransform: 'uppercase',
-              color: '#d97706',
+              color: '#e5e5e5',
               fontWeight: '700',
               marginBottom: '6px',
-              background: '#fef3c7',
+              background: '#1f1f1f',
               padding: '2px 10px',
               borderRadius: '12px',
               display: 'inline-block',
-              border: '1px solid #fde68a',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
             }}
           >
             🎆 Happy New Year 2027
@@ -285,7 +286,7 @@ export default function PasscodeScreen({ onUnlock }) {
               fontSize: '1.45rem',
               fontWeight: '700',
               fontFamily: 'var(--font-display)',
-              color: '#33222a',
+              color: '#f5f5f5',
               marginBottom: '3px',
               letterSpacing: '0.3px',
             }}
@@ -295,7 +296,7 @@ export default function PasscodeScreen({ onUnlock }) {
           <p
             style={{
               fontSize: '0.84rem',
-              color: '#806b74',
+              color: '#a3a3a3',
               fontFamily: 'var(--font-body)',
             }}
           >
@@ -304,17 +305,18 @@ export default function PasscodeScreen({ onUnlock }) {
           <p
             style={{
               fontSize: '0.78rem',
-              color: '#ff4d6d',
+              color: '#f5f5f5',
               fontWeight: '600',
               fontFamily: 'var(--font-body)',
-              marginTop: '5px',
-              background: '#fff0f3',
+              marginTop: '6px',
+              background: '#1f1f1f',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
               padding: '3px 12px',
               borderRadius: '12px',
               display: 'inline-block',
             }}
           >
-            Clue: 230626 ❤️
+            Clue: 230626 🖤
           </p>
         </div>
 
@@ -324,12 +326,12 @@ export default function PasscodeScreen({ onUnlock }) {
           style={{
             display: 'flex',
             gap: '12px',
-            marginBottom: '20px',
+            marginBottom: '18px',
             padding: '10px 18px',
-            background: '#fff5f7',
+            background: '#0a0a0a',
             borderRadius: '24px',
-            border: '1px solid rgba(255, 182, 193, 0.5)',
-            boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.03)',
+            border: '1px solid rgba(255, 255, 255, 0.16)',
+            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.5)',
           }}
         >
           {Array.from({ length: 6 }).map((_, idx) => {
@@ -341,12 +343,12 @@ export default function PasscodeScreen({ onUnlock }) {
                   width: '14px',
                   height: '14px',
                   borderRadius: '50%',
-                  border: isFilled ? '1.5px solid #ff4d6d' : '1.5px solid #ffccd5',
+                  border: isFilled ? '1.5px solid #ffffff' : '1.5px solid rgba(255, 255, 255, 0.3)',
                   background: isFilled
-                    ? 'linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%)'
-                    : '#ffffff',
+                    ? 'linear-gradient(135deg, #ffffff 0%, #a3a3a3 100%)'
+                    : 'transparent',
                   boxShadow: isFilled
-                    ? '0 0 10px rgba(255, 77, 109, 0.5)'
+                    ? '0 0 10px rgba(255, 255, 255, 0.55)'
                     : 'none',
                   transition: 'all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                 }}
@@ -360,7 +362,7 @@ export default function PasscodeScreen({ onUnlock }) {
           <p
             style={{
               fontSize: '0.78rem',
-              color: '#e11d48',
+              color: '#f5f5f5',
               marginBottom: '10px',
               textAlign: 'center',
               fontWeight: '600',
@@ -379,7 +381,7 @@ export default function PasscodeScreen({ onUnlock }) {
             gap: '12px',
             width: '100%',
             maxWidth: '245px',
-            marginBottom: '10px',
+            marginBottom: '8px',
           }}
         >
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
@@ -388,13 +390,13 @@ export default function PasscodeScreen({ onUnlock }) {
               className="keypad-btn-pink"
               onClick={(e) => handleKeyPress(e, num.toString())}
               style={{
-                width: '56px',
-                height: '56px',
+                width: '54px',
+                height: '54px',
                 borderRadius: '50%',
-                background: '#ffffff',
-                border: '1.5px solid rgba(255, 182, 193, 0.6)',
-                color: '#33222a',
-                fontSize: '1.35rem',
+                background: '#171717',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#f5f5f5',
+                fontSize: '1.3rem',
                 fontWeight: '600',
                 fontFamily: 'var(--font-body)',
                 cursor: 'pointer',
@@ -402,7 +404,7 @@ export default function PasscodeScreen({ onUnlock }) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto',
-                boxShadow: '0 4px 10px rgba(255, 182, 193, 0.25)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.55)',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -415,12 +417,12 @@ export default function PasscodeScreen({ onUnlock }) {
             className="keypad-btn-pink"
             onClick={handleClear}
             style={{
-              width: '56px',
-              height: '56px',
+              width: '54px',
+              height: '54px',
               borderRadius: '50%',
-              background: '#fff5f7',
-              border: '1px solid rgba(255, 182, 193, 0.4)',
-              color: '#806b74',
+              background: '#0f0f0f',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              color: '#a3a3a3',
               fontSize: '1rem',
               cursor: 'pointer',
               display: 'flex',
@@ -437,13 +439,13 @@ export default function PasscodeScreen({ onUnlock }) {
             className="keypad-btn-pink"
             onClick={(e) => handleKeyPress(e, '0')}
             style={{
-              width: '56px',
-              height: '56px',
+              width: '54px',
+              height: '54px',
               borderRadius: '50%',
-              background: '#ffffff',
-              border: '1.5px solid rgba(255, 182, 193, 0.6)',
-              color: '#33222a',
-              fontSize: '1.35rem',
+              background: '#171717',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: '#f5f5f5',
+              fontSize: '1.3rem',
               fontWeight: '600',
               fontFamily: 'var(--font-body)',
               cursor: 'pointer',
@@ -451,7 +453,7 @@ export default function PasscodeScreen({ onUnlock }) {
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto',
-              boxShadow: '0 4px 10px rgba(255, 182, 193, 0.25)',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.55)',
             }}
           >
             0
@@ -462,19 +464,19 @@ export default function PasscodeScreen({ onUnlock }) {
             className="keypad-btn-pink"
             onClick={handleDelete}
             style={{
-              width: '56px',
-              height: '56px',
+              width: '54px',
+              height: '54px',
               borderRadius: '50%',
-              background: '#fff0f3',
-              border: '1px solid rgba(255, 117, 143, 0.4)',
-              color: '#ff4d6d',
+              background: '#222222',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
+              color: '#f5f5f5',
               fontSize: '1rem',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto',
-              boxShadow: '0 2px 8px rgba(255, 77, 109, 0.15)',
+              boxShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
             }}
           >
             <Delete size={18} />

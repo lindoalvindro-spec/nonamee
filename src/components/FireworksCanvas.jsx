@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 
 const PALETTES = [
-  ['#ffd166', '#ffe9a8', '#fff8dc', '#ff9f1c'], // Champagne Gold
-  ['#ff758f', '#ff4d6d', '#ffccd5', '#ffffff'], // Rose Pink
-  ['#ffd166', '#ff758f', '#ffffff', '#f9a8d4'], // Gold & Blush
-  ['#c7d2fe', '#e0c3fc', '#ffffff', '#ffd166'], // Starlight Lavender Gold
-  ['#7dd3fc', '#bae6fd', '#ffffff', '#fde68a'], // Sky Silver Champagne
-  ['#fda4af', '#fbbf24', '#fef08a', '#ffffff'], // Warm New Year Glow
+  ['#ffffff', '#e5e5e5', '#d4d4d4', '#a3a3a3'], // Pure Starlight Silver
+  ['#ffffff', '#fde68a', '#ffd166', '#e5e5e5'], // Champagne White Gold
+  ['#f5f5f5', '#d4d4d4', '#a3a3a3', '#737373'], // Platinum Monochrome
+  ['#fff8dc', '#e5e7eb', '#ffffff', '#cbd5e1'], // Pearl & Silver
+  ['#ffffff', '#cbd5e1', '#94a3b8', '#e5e5e5'], // Ice Silver
+  ['#fde68a', '#ffffff', '#d4d4d4', '#fbbf24'], // Warm Midnight Gold
 ];
 
 const MAX_PARTICLES = 700;
@@ -433,8 +433,8 @@ export default function FireworksCanvas({
             ctx.globalAlpha = Math.max(0, p.alpha);
             const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
             grad.addColorStop(0, '#ffffff');
-            grad.addColorStop(0.45, 'rgba(255, 214, 128, 0.65)');
-            grad.addColorStop(1, 'rgba(255, 117, 143, 0)');
+            grad.addColorStop(0.45, 'rgba(229, 229, 229, 0.55)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
